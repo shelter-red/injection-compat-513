@@ -141,7 +141,11 @@ export async function handle(request,env) {
     const base = await baseline(env,request);
     let fields;
     try { fields = parseRevision(form,base); }
-    catch (error) { if (error instanceof RequestError) return html(correctPage(base,error.message),error.status); throw error; }
+    catch (error) {
+      if (!(error instanceof RequestError)) throw error;
+      const current = mergedData(base,await activeRows(env.DB));
+      return html(correctPage(current,error.message,{a:form.get('a'),b:form.get('b')}),error.status);
+    }
     await env.DB.prepare(`INSERT INTO revisions(kind,a,b,legend_id,table_no,column_no,field,value,remark)
       VALUES(?,?,?,?,?,?,?,?,?)`).bind(...fields).run();
     return redirect();
@@ -152,9 +156,13 @@ export async function handle(request,env) {
     const user = identity(request);
     return html(historyPage(base,listing.results.slice(0,PAGE_SIZE).map(row),{page,pageSize:PAGE_SIZE,hasNext:page<1000 && listing.results.length>PAGE_SIZE,hasPrevious:page>1}),200,user.cookie?{'Set-Cookie':user.cookie}:{});
   }
-  if (path === '/correct') return html(correctPage(await baseline(env,request)));
   const [base,active] = await Promise.all([baseline(env,request),activeRows(env.DB)]);
   const data = await mergedData(base,active);
+  if (path === '/correct') {
+    const {searchParams} = url;
+    const selected = {a:searchParams.get('a'),b:searchParams.get('b')};
+    return html(correctPage(data,'',selected));
+  }
   if (path === '/export.json') return Response.json(data);
   const template = await env.ASSETS.fetch(new URL('/injection_compat.html',request.url));
   if (!template.ok) throw new Error('poster template unavailable');

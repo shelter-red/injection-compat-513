@@ -16,12 +16,6 @@ export function invalidZoom() {
     status: 400, headers: {'Content-Type':'text/plain; charset=utf-8','Cache-Control':'no-store'}
   });
 }
-const liveCss = `
-.zoom .free-scale{display:inline-flex;align-items:center;gap:.3em;margin:0}
-.free-scale input[type=text]{width:7em;font:inherit;padding:.2em .3em}
-.free-scale button{font:inherit;padding:.2em .55em;cursor:pointer}
-@media screen{.zoom:has(#free-scale:checked)~.view-window .poster{width:calc(32.2px * var(--poster-percent,100))}}
-`;
 const customControl = `<label><input type="radio" name="view" id="free-scale">自定义</label><form class="free-scale" method="get" action="/"><label for="zoom-value">缩放百分比</label><input id="zoom-value" name="zoom" type="text" inputmode="decimal" value="100" required>% <button type="submit">应用</button></form>`;
 
 // Canonical live UI is part of the shared cache object. The original template
@@ -31,8 +25,8 @@ export async function liveZoomShell(response) {
   const page = (await response.text())
     .replace("script-src 'none'", "script-src 'self'")
     .replace("form-action 'none'", "form-action 'self'")
-    .replace('</head>', `<style>${liveCss}</style><script defer src="/poster-zoom.js"></script></head>`)
-    .replace(/(<fieldset class="zoom">[\s\S]*?<\/label>\s*<label>[\s\S]*?<\/label>\s*<label>[\s\S]*?<\/label>)/, (_, presets)=>presets+customControl);
+     .replace('</head>', '<style>body:has(#free-scale:checked)>main.poster[data-vector-zoom] [data-static-band]{display:none}body:has(#free-scale:checked)>main.poster[data-vector-zoom] [data-blit]{display:inline}</style><script defer src="/poster-zoom.js"></script></head>')
+    .replace('<!--poster-custom-zoom-->', customControl);
   return new Response(page, response);
 }
 
@@ -52,7 +46,7 @@ export async function zoomVariant(response, value) {
   prefix = prefix.replace('id="native" checked', 'id="native"')
     .replace('id="free-scale"', 'id="free-scale" checked')
     .replace('inputmode="decimal" value="100"', `inputmode="decimal" value="${value}"`)
-    .replace('</head>', `<style id="initial-percent">.poster{--poster-percent:${value}}</style></head>`);
+    .replace('</head>', `<style id="initial-percent">.poster{--poster-percent:${value}}${Number(value)>200?'body:has(#free-scale:checked)>main.poster:not([data-client-zoom]) [data-static-band]{display:none}body:has(#free-scale:checked)>main.poster:not([data-client-zoom]) [data-blit]{display:inline}':''}</style></head>`);
   const encoder = new TextEncoder();
   const stream = new ReadableStream({
     start(controller) { controller.enqueue(encoder.encode(prefix)); if(done){controller.close();reader.releaseLock();} },

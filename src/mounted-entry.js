@@ -3,7 +3,7 @@ import {dynamicPaths} from './quota.js';
 
 const mount = '/ic513';
 const dynamic = new Set(dynamicPaths);
-const assets = new Set(['/base.json', '/literature_sources.html', '/poster-zoom.js']);
+const assets = new Set(['/base.json', '/literature_sources.html', '/poster-zoom.js', '/current-pair.js']);
 
 // Resolve relative links against the inner route, including for the bare /ic513 URL.
 export function mountedLink(value, innerUrl) {

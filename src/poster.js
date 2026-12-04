@@ -84,28 +84,12 @@ function updateClinical(table, block, revisions, data) {
     return open + inside.replace(/(<div class="pt-cell[^>]*>)[\s\S]*?<\/div>/,(_,start)=>`${start}${contents}</div>`) + close;
   }));
 }
-function pendingSection(data) {
-  const rows=[];
-  const byRow=new Map();
-  for(const p of data.by_color.dark_pending??[]) {
-    if(p.b<=197){if(!byRow.has(p.b))byRow.set(p.b,[]);byRow.get(p.b).push(p.a);}
-  }
-  function section(title,entries){if(entries.length)rows.push(`<h3>${title}</h3><dl>${entries.map(([n,v])=>`<dt>${esc(n)}</dt><dd>${esc(v)}</dd>`).join('')}</dl>`);}
-  const names={declared:'配伍编号',text:'药名、规格或 pH',name:'药名',spec:'规格',ph:'pH',effect:'功能主治',usage:'用法用量',adverse:'不良反应',caution:'注意事项'};
-  const info=data.pending_index??{};
-  section('矩阵深色点 · 图例待确认',Array.from(byRow,([r,cols])=>[`第 ${r} 行`,cols.join('、')]));
-  section('矩阵边缘药名与参数',Object.entries(info.diagonal_fields_for_review??{}).map(([n,v])=>[n+' 号',v.map(k=>names[k]??k).join('、')]));
-  section('左侧配伍清单',(info.list_rows_for_review??[]).map(v=>[v.seq+' 号',v.pending.map(p=>names[p.field]??p.field).join('、')]));
-  section('左表深色编号', data.drugs.slice(197).filter(d=>d.declared.dark_pending?.length).map(d=>[d.seq+' 号',d.declared.dark_pending.join('、')]));
-  const changed=new Set(data.applied_revisions.filter(r=>r.kind==='clinical').map(r=>`${r.table}.${r.column}.${r.field}`));
-  section('临床应用表',(info.clinical_text_for_review??[]).filter(v=>!changed.has(`${v.table}.${v.column}.${v.field}`)).map(v=>[`表 ${v.table} 第 ${v.column} 列`,names[v.field]??v.field]));
-  return `<details class="pending"><summary>待确认项</summary>${rows.join('')}</details>`;
-}
 export async function renderPoster(response,data,activeRows,{snapshotOrigin} = {}) {
   if(!response.ok) throw Error('海报模板读取失败');
   let page=await response.text();
-  const nav='<nav class="site-nav" aria-label="网站导航"><a href="/correct">提交纠错</a> <a href="/history">修订历史</a> <a href="/export.json" download>导出 JSON</a> <a href="/export.html" download>导出 HTML</a><span>已合并 '+activeRows.length+' 项社区修订 · 票数表示社区意见</span></nav>';
-  page=page.replace('</style>','.qty{white-space:nowrap}.site-nav{padding:.5rem 1rem;display:flex;gap:1.2em;align-items:center;flex-wrap:wrap;background:#edf6ed;font:15px/1.4 system-ui}.site-nav a{color:#074c32}.site-nav span{color:#405447}@media print{.site-nav{display:none}}</style>').replace('<body>','<body>'+(snapshotOrigin ? `<div class="site-nav">纠错海报快照 · 已合并 ${activeRows.length} 项社区修订</div>` : nav));
+  const actions = '<nav aria-label="网站导航"><a href="/correct">提交纠错</a><a href="/history">修订历史</a><a href="/export.json" download>导出 JSON</a><a href="/export.html" download>导出 HTML</a></nav>';
+  page = page.replace('<!--poster-actions-->',snapshotOrigin ? '' : actions)
+    .replace('</style>', '.qty{white-space:nowrap}</style>');
   if(activeRows.length) {
     const pairs=activeRows.filter(r=>r.kind==='pair');
     const touched=new Set(pairs.flatMap(r=>[r.a,r.b]).filter(v=>v>197));
@@ -134,7 +118,6 @@ export async function renderPoster(response,data,activeRows,{snapshotOrigin} = {
     if(touched.size)page=page.replace(/<tr data-seq="(\d+)"[^>]*>[\s\S]*?<\/tr>/g,(tr,n)=>touched.has(+n)?tr.replace(/(<div class="pt-line">)[\s\S]*?<\/div>/,(_,start)=>start+groupMarkup(data.drugs[n-1])+'</div>'):tr);
     const clinical=activeRows.filter(r=>r.kind==='clinical');
     if(clinical.length)page=page.replace(/<table class="pt-table pt-clin" data-table="(\d+)"[^>]*>[\s\S]*?<\/table>/g,(block,t)=>updateClinical(+t,block,clinical,data));
-    page=page.replace(/<details class="pending">[\s\S]*?<\/details>/,()=>pendingSection(data));
   }
   const headers = {'Content-Type':'text/html; charset=utf-8','X-Content-Type-Options':'nosniff'};
   if (snapshotOrigin) {

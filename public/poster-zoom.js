@@ -3,7 +3,7 @@
   const toolbar = document.querySelector('fieldset.zoom');
   const form = toolbar?.querySelector('form.free-scale');
   const field = form?.elements.zoom;
-  const poster = document.querySelector('.view-window .poster');
+  const poster = document.querySelector('body > main.poster');
   if (!field || !poster) return;
   const free = toolbar.querySelector('#free-scale');
   let frame;
@@ -19,6 +19,8 @@
     field.setCustomValidity('');
     free.checked = true;
     const percent = value.replace(/^\+/, '');
+    poster.dataset.clientZoom = '';
+    poster.toggleAttribute('data-vector-zoom', Number(percent) > 200);
     poster.style.setProperty('--poster-percent', percent);
     const url = new URL(location.href);
     url.searchParams.set('zoom', percent);

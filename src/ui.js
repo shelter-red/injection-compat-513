@@ -1,3 +1,4 @@
+import {pairOffset, pairDescription} from '../public/current-pair.js';
 // Server-rendered correction and voting pages. All controls use native forms.
 const FIELD_NAMES = Object.freeze({name:'药名', spec:'规格', ph:'pH', effect:'功能主治', usage:'用法用量', adverse:'不良反应', caution:'注意事项'});
 const REMARK_LIMIT = 500;
@@ -29,14 +30,33 @@ function page(title, path, body) {
   const nav = links.map(([url, label])=>`<a href="${url}"${url===path?' aria-current="page"':''}>${label}</a>`).join('');
   return `<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${escape(title)} · 注射剂配伍检索表</title><style>${css}</style></head><body><header><div class="head"><span class="brand">注射剂配伍检索表</span><nav aria-label="站点导航">${nav}</nav></div></header><main><h1>${escape(title)}</h1>${body}</main></body></html>`;
 }
-function selectField(id, name, label, options) {
-  return `<div class="field"><label for="${id}">${label}</label><select id="${id}" name="${name}" required>${requiredChoice}${options}</select></div>`;
+function selectField(id, name, label, options, selected=false) {
+  return `<div class="field"><label for="${id}">${label}</label><select id="${id}" name="${name}" required>${selected ? requiredChoice.replace(' selected','') : requiredChoice}${options}</select></div>`;
 }
 function remark(prefix) {
   return `<div class="wrap"><label class="lbl" for="${prefix}-remark">纠错依据 <span class="req">*</span><span class="opt">必填</span></label><div class="box"><textarea id="${prefix}-remark" name="remark" required maxlength="${REMARK_LIMIT}" rows="3" aria-describedby="${prefix}-limit" placeholder="请写明海报位置、说明书出处或可复核的资料。"></textarea><div class="foot" id="${prefix}-limit">请填写非空白的依据，最多 ${REMARK_LIMIT} 字</div></div></div>`;
 }
-export function correctPage(base, error='') {
-  const drugs = base.drugs.map(d=>`<option value="${escape(d.seq)}">${escape(drugLabel(d))}</option>`).join('');
+// Encode only pair marks into the page. The authoritative data.pairs comes
+// from the same mergedData materialization as the JSON export and poster.
+function currentPairs(data) {
+  const max = Math.max(...data.drugs.map(d=>d.seq));
+  const bytes = new Uint8Array(max*(max-1)/2);
+  for (const {a,b,color,legend_id:id} of data.pairs) {
+    const bit = color==='dark_pending' ? 128 : id>=1 && id<=7 ? 1<<(id-1) : 0;
+    bytes[pairOffset(a,b)] |= bit;
+  }
+  const chunks = [];
+  for (let i=0; i<bytes.length; i+=4096) chunks.push(String.fromCharCode(...bytes.subarray(i,i+4096)));
+  return {bytes, packed:btoa(chunks.join(''))};
+}
+export function correctPage(base, error='', selected={}) {
+  const picked = key=>base.drugs.find(d=>String(d.seq)===String(selected[key]));
+  const a=picked('a'), b=picked('b');
+  const valid=Boolean(a && b && a.seq!==b.seq);
+  const drugs = chosen=>base.drugs.map(d=>`<option value="${escape(d.seq)}"${d===chosen?' selected':''}>${escape(drugLabel(d))}</option>`).join('');
+  const {bytes,packed}=currentPairs(base);
+  const labels=Object.fromEntries(base.legend.map(l=>[l.id,l.name]));
+  const current=valid ? pairDescription(bytes[pairOffset(a.seq,b.seq)],labels) : a && b ? '请选择两种不同的药品。' : '请选择两种药品。';
   const legends = base.legend.filter(l=>Number(l.id)>=1 && Number(l.id)<=8).map(l=>`<option value="${escape(l.id)}">${escape(l.id)} · ${escape(l.name)}</option>`).join('');
   const clinical = base.clinical.tables.map((table,i)=>{
     const t = positive(table.index,i+1);
@@ -45,9 +65,11 @@ export function correctPage(base, error='') {
   }).join('');
   const fields = Object.entries(FIELD_NAMES).map(([key,name])=>`<option value="${key}">${name}</option>`).join('');
   const message = error ? `<p class="error" role="alert">${escape(error)}</p>` : '';
-  const pairForm = `<form class="card" method="post" action="/revisions"><h2>配伍关系</h2><input type="hidden" name="kind" value="pair">${selectField('pair-a','a','第一种药品',drugs)}${selectField('pair-b','b','第二种药品',drugs)}${selectField('pair-legend','legend_id','修订后的图例',legends)}${remark('pair')}<button class="submit" type="submit">提交配伍纠错</button></form>`;
+  const pairForm = `<section class="card"><h2>配伍关系</h2><form id="pair-query" method="get" action="/correct">${selectField('pair-a','a','第一种药品',drugs(a),a)}${selectField('pair-b','b','第二种药品',drugs(b),b)}<button type="submit">查询当前图例</button></form>
+    <p class="field" style="margin-top:1rem"><strong>当前已生效的图例</strong><br><output id="current-pair" for="pair-a pair-b" aria-live="polite" data-index="${packed}" data-labels="${escape(JSON.stringify(labels))}">${escape(current)}</output></p>
+    <form id="pair-revision" method="post" action="/revisions"><input type="hidden" name="kind" value="pair"><input type="hidden" name="a" value="${valid?a.seq:''}"><input type="hidden" name="b" value="${valid?b.seq:''}"><div class="meta" id="pair-target">${valid?escape(drugLabel(a)+' × '+drugLabel(b)):''}</div>${selectField('pair-legend','legend_id','修订后的图例',legends)}${remark('pair')}<button name="save-pair" class="submit" type="submit"${valid?'':' disabled'}>提交配伍纠错</button></form></section>`;
   const clinicalForm = `<form class="card clinical" method="post" action="/revisions"><h2>临床应用表</h2><input type="hidden" name="kind" value="clinical">${selectField('clinical-item','clinical_key','药品所在表列',clinical)}${selectField('clinical-field','field','修订字段',fields)}<div class="field"><label for="clinical-value">修订后的完整内容</label><textarea id="clinical-value" name="value" maxlength="${VALUE_LIMIT}" rows="3" aria-describedby="value-hint"></textarea><small id="value-hint">药名必填。其他字段留空表示清空原值。最多 ${VALUE_LIMIT} 字。</small></div>${remark('clinical')}<button class="submit" type="submit">提交临床表纠错</button></form>`;
-  return page('提交纠错','/correct',`${message}<p class="sub">选择要修订的配伍关系或临床字段，填写修订内容及依据。</p><div class="cards">${pairForm}${clinicalForm}</div>`);
+  return page('提交纠错','/correct',`${message}<p class="sub">选择要修订的配伍关系或临床字段，填写修订内容及依据。</p><div class="cards">${pairForm}${clinicalForm}</div><script type="module" src="/current-pair.js"></script>`);
 }
 
 function historyItem(base, row, drugIndex, legendIndex) {

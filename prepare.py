@@ -18,3 +18,5 @@ print(f'Prepared {len(base["drugs"])} drugs, {sum(len(t["items"]) for t in base[
 
 import sys
 subprocess.run([sys.executable, str(site/"scripts/screen_tiles.py"), str(public/"injection_compat.html")], check=True)
+
+subprocess.run([sys.executable, str(site/"scripts/poster_shell.py"), str(public/"injection_compat.html")], check=True)

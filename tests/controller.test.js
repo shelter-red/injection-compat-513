@@ -8,14 +8,14 @@ const schema = await readFile(new URL('../migrations/0001.sql',import.meta.url),
 const origin = 'https://test.invalid';
 const pair = {kind:'pair',a:'2',b:'1',legend_id:'5',remark:'示例出处'};
 const clinical = {kind:'clinical',clinical_key:'1:1',field:'ph',value:'6.4',remark:'原图第1列'};
-function setup(t) {
+function setup(t, initialPairs=[]) {
   const sql = new DatabaseSync(':memory:');
   t.after(() => sql.close());
   sql.exec('PRAGMA foreign_keys=ON');
   sql.exec(schema);
   // This fixture models a database already migrated by Wrangler's CLI.
   sql.exec("CREATE TABLE d1_migrations(name TEXT UNIQUE); INSERT INTO d1_migrations(name) VALUES('0001.sql')");
-  const base = {drugs:[1,2].map(seq=>({seq,name:`药品${seq}`,declared:{},compat:{}})), pairs:[],meta:{},stats:{},
+  const base = {drugs:[1,2].map(seq=>({seq,name:`药品${seq}`,declared:{},compat:{}})), pairs:initialPairs,meta:{},stats:{},
     clinical:{tables:[{index:1,items:[{name:'药品',ph:'6.2'}]}]}, legend:[{id:5,name:'图例五',color:'black',display_hex:'#222'},{id:6,name:'图例六',color:'gray',display_hex:'#777'},{id:8,name:'空格',color:'blank'}]};
   const template='<!doctype html><html><head><style></style></head><body><a href="literature_sources.html">文献</a><table class="pt-table pt-clin" data-table="1"><tr data-field="ph"><td data-column="1"><div class="pt-cell"><span>6.2</span></div></td></tr></table><svg><g id="matrix-column-axis"></g></svg></body></html>';
   const env={DB:{prepare(query){const stmt=sql.prepare(query);let args=[];return {
@@ -119,4 +119,32 @@ test('下载 HTML 快照包含与主页一致的两类生效修订，投票撤�
   assert.equal(await (await h.req('/export.html')).text(),snap);
   await h.vote(2,'down');
   assert.match(await (await h.req('/export.html')).text(),/<span>6\.2<\/span>/);
+});
+
+
+test('纠错页双向显示当前所有图例，投票回退和空缺与实时导出一致',async t=>{
+  const h=setup(t,[{a:1,b:2,color:'black',legend_id:5},{a:1,b:2,color:'gray',legend_id:6},{a:1,b:2,color:'dark_pending',legend_id:null}]);
+  async function check(query, mask, message) {
+    const response=await h.req('/correct?'+query);
+    assert.equal(response.status,200);
+    assert.match(response.headers.get('Cache-Control'),/no-store/);
+    const body=await response.text();
+    const output=body.match(/<output id="current-pair"[^>]*data-index="([A-Za-z0-9+/=]*)"[^>]*>([^<]*)<\/output>/);
+    assert.equal(output[2],message);
+    assert.equal(Buffer.from(output[1],'base64')[0],mask);
+    assert.match(body,/<option value="" selected disabled>请选择<\/option><option value="5">5 · 图例五/);
+    return body;
+  }
+  const multiple='5 · 图例五；6 · 图例六；待核实（图例 5 或 6 尚待区分）';
+  await check('a=1&b=2',176,multiple);
+  const reverse=await check('a=2&b=1',176,multiple);
+  assert.match(reverse,/name="a" value="2"><input type="hidden" name="b" value="1"/);
+  await h.create({...pair,legend_id:'6'});
+  await check('a=1&b=2',32,'6 · 图例六');
+  await h.create({...pair,legend_id:'8'});
+  await check('a=2&b=1',0,'8 · 空格（无确定配伍资料）');
+  await h.vote(2,'down'); await check('a=1&b=2',32,'6 · 图例六');
+  await h.vote(1,'down'); await check('a=1&b=2',176,multiple);
+  const same=await check('a=2&b=2',176,'请选择两种不同的药品。');
+  assert.match(same,/name="save-pair"[^>]*disabled/);
 });
