@@ -1,0 +1,62 @@
+name: 回存纠错海报
+
+on:
+  schedule:
+    # UTC 19:23 corresponds to 03:23 the following day in Beijing.
+    - cron: '23 19 * * *'
+  workflow_dispatch:
+
+permissions: {}
+concurrency:
+  group: poster-snapshot-default-branch
+  cancel-in-progress: false
+
+jobs:
+  snapshot:
+    if: vars.POSTER_SITE_URL != '' && github.ref_name == github.event.repository.default_branch
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - name: 检出默认分支
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          ref: ${{ github.event.repository.default_branch }}
+          persist-credentials: false
+
+      - name: 下载并验证完整海报
+        env:
+          POSTER_SITE_URL: ${{ vars.POSTER_SITE_URL }}
+        run: python3 -I scripts/snapshot_poster.py
+
+      - name: 仅提交发生变化的固定快照
+        id: commit
+        shell: bash
+        run: |
+          set -euo pipefail
+          file=snapshots/injection_compat.html
+          git add -- "$file"
+          if git diff --cached --quiet -- "$file"; then
+            echo '快照内容一致，本次跳过提交。'
+          else
+            git -c user.name='github-actions[bot]' \
+                -c user.email='41898282+github-actions[bot]@users.noreply.github.com' \
+                commit --only -m '回存已合并的海报快照' -- "$file"
+            echo 'changed=true' >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: 推送快照提交
+        if: steps.commit.outputs.changed == 'true'
+        shell: bash
+        env:
+          GH_PUSH_TOKEN: ${{ github.token }}
+          TARGET_BRANCH: ${{ github.event.repository.default_branch }}
+        run: |
+          set -euo pipefail
+          # The short-lived token is read by Git only in this step.
+          export GIT_TERMINAL_PROMPT=0
+          git -c credential.helper= \
+              -c 'credential.helper=!f() { if test "$1" = get; then printf "username=x-access-token\npassword=%s\n" "$GH_PUSH_TOKEN"; fi; }; f' \
+              -c http.followRedirects=false \
+              push "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY.git" "HEAD:refs/heads/$TARGET_BRANCH"

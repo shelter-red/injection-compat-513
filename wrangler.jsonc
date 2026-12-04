@@ -1,0 +1,18 @@
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "injection-compat-513",
+  "main": "src/entry.js",
+  "compatibility_date": "2026-12-01",
+  "preview_urls": false,
+  "assets": {"directory":"./public", "binding":"ASSETS", "html_handling":"none", "run_worker_first":["/","/injection_compat.html","/correct","/history","/export.json","/export.html","/revisions","/vote"]},
+  "build": {"command":"node scripts/pack-migrations.mjs"},
+  "d1_databases": [{"binding":"DB","database_name":"poster-db","migrations_dir":"migrations"}],
+  "vars": {"READ_ONLY":"0"},
+  "ratelimits": [
+    {"name":"READ_LIMIT", "namespace_id":"51301", "simple":{"limit":30,"period":60}},
+    {"name":"EXPORT_LIMIT", "namespace_id":"51302", "simple":{"limit":2,"period":60}},
+    {"name":"SUBMIT_LIMIT", "namespace_id":"51303", "simple":{"limit":3,"period":60}},
+    {"name":"VOTE_LIMIT", "namespace_id":"51304", "simple":{"limit":10,"period":60}},
+    {"name":"SITE_LIMIT", "namespace_id":"51305", "simple":{"limit":180,"period":60}}
+  ]
+}

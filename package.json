@@ -1,0 +1,8 @@
+{
+  "name": "injection-poster-review", "private": true, "type": "module",
+  "scripts": {
+    "prepare:assets": "python3 prepare.py", "dev": "wrangler dev", "test": "node --test", "deploy": "wrangler deploy",
+    "db:local": "wrangler d1 migrations apply poster-db --local", "db:remote": "wrangler d1 migrations apply poster-db --remote"
+  },
+  "devDependencies": {"wrangler": "4.171.0"}
+}
