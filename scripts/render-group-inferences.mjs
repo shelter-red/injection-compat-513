@@ -31,7 +31,12 @@ function descriptions(base, inferences, document) {
     });
     return `<article id="g${pair}" data-basis="print_group_inference"><h3>${describe(p.a,p.b)}</h3><b>图例 ${p.legend_id}† · 原图同组推定</b><ul>${supports.join('')}</ul></article>`;
   });
-  return `${start}<section id="print-groups"><h2>原图同组推定（${inferences.length} 对）</h2><p>${groupInferenceNotice}</p>${articles.join('')}</section>${end}`;
+  const review314 = `<section id="row314"><h3>第 314 号 · 己酮可可碱 5%</h3><p>原件同一深色圆点后的五个编号依次为 77、121、122、319、370。此前 319 行和 370 行的反向推定给出不同图例，现将原件保留为一组，色号待辨。</p><ul>
+<li>77 西咪替丁。10 名健康受试者的口服缓释片交叉试验显示，合用时己酮可可碱稳态暴露量平均增加 26.2%。<a href="https://pubmed.ncbi.nlm.nih.gov/3216031/">人体药代研究</a></li>
+<li>121 氨茶碱、319 茶碱葡萄糖。西班牙药监局收载的己酮可可碱静脉制剂说明书指出，合用茶碱（碱或盐）时，部分患者茶碱浓度可能升高，不良反应可能增加。证据对应茶碱成分。<a href="https://cima.aemps.es/cima/dochtml/ft/54426/FT_54426.html">Hemovás 说明书第 4.5 节</a></li>
+<li>122 二羟丙茶碱。该药为茶碱衍生物，本次未查到足以确定该药对原印图例的直接证据。</li>
+<li>370 华法林钠。国家药监局关于己酮可可碱注射剂的修订要求提示，与口服维生素 K 拮抗剂合用时监测出血风险和 INR。西班牙说明书同样记载了抗凝作用增强的报告。<a href="https://www.nmpa.gov.cn/xxgk/ggtg/ypggtg/ypshmshxdgg/20221018092005152.html">国家药监局 2022 年第 85 号公告</a></li></ul><p>西班牙制剂为 20 mg/mL，海报标为 5%。该制剂说明书第 6.2 节限定可混合的介质，未收载这五个药对的同袋或 Y 型管相容性结论。</p></section>`;
+  return `${start}${review314}<section id="print-groups"><h2>原图同组推定（${inferences.length} 对）</h2><p>${groupInferenceNotice}</p>${articles.join('')}</section>${end}`;
 }
 
 export function renderGroupInferences(base, poster, sources) {

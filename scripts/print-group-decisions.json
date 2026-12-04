@@ -158,6 +158,14 @@
   [
    298,
    351
+  ],
+  [
+   314,
+   319
+  ],
+  [
+   314,
+   370
   ]
  ],
  "candidates": [
@@ -2954,26 +2962,6 @@
   },
   {
    "pair": [
-    314,
-    319
-   ],
-   "supporting_rows": [
-    319
-   ],
-   "possible_printed_legend": 5
-  },
-  {
-   "pair": [
-    314,
-    370
-   ],
-   "supporting_rows": [
-    370
-   ],
-   "possible_printed_legend": 6
-  },
-  {
-   "pair": [
     319,
     320
    ],
@@ -3032,5 +3020,14 @@
    ],
    "possible_printed_legend": 5
   }
- ]
+ ],
+ "single_marker_review": {
+  "314": [
+   77,
+   121,
+   122,
+   319,
+   370
+  ]
+ }
 }

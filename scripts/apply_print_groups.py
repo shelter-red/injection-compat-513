@@ -53,7 +53,11 @@ def apply(base, decisions):
         p.update(color=color, legend_id=n, label=legend['name'], basis='print_group_inference',
                  poster_legend_id=None, supporting_rows=rows, anchor_pairs=sorted(map(list,anchor_pairs)),
                  source_anchor=f'literature_sources.html#g{a}-{b}')
-    assert len(seen)==285
+    for row, members in decisions.get('single_marker_review', {}).items():
+        r = int(row)
+        assert sorted(drugs[r]['printed_dark_partners']) == sorted(members)
+        assert sorted(drugs[r]['declared']['dark_pending']) == sorted(members)
+    assert len(seen)==283
     assert all(pairs[k]['color']=='dark_pending' for k in conflicts)
     return base
 

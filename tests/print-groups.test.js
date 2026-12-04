@@ -9,11 +9,12 @@ const pairKey = (a,b) => `${Math.min(a,b)}:${Math.max(a,b)}`;
 test('同组推定限于已审清单，每个参照都有直接文献依据', () => {
   const inferred = base.pairs.filter(p => p.basis === 'print_group_inference');
   const anchors = new Map(base.pairs.filter(p=>p.basis==='literature').map(p=>[pairKey(p.a,p.b),p]));
-  assert.equal(inferred.length,285);
-  assert.equal(inferred.filter(p=>p.legend_id===5).length,272);
-  assert.equal(inferred.filter(p=>p.legend_id===6).length,13);
-  assert.equal(base.pairs.filter(p=>p.color==='dark_pending').length,1607);
+  assert.equal(inferred.length,283);
+  assert.equal(inferred.filter(p=>p.legend_id===5).length,271);
+  assert.equal(inferred.filter(p=>p.legend_id===6).length,12);
+  assert.equal(base.pairs.filter(p=>p.color==='dark_pending').length,1609);
   assert.equal(Object.keys(base.drugs[270].group_inference).length,26);
+  assert.deepEqual(base.drugs[313].declared.dark_pending,[77,121,122,319,370]);
   for (const p of inferred) {
     assert(p.b>=198 && p.poster_legend_id===null && p.anchor_pairs.length>0);
     for (const [a,b] of p.anchor_pairs) {
@@ -21,7 +22,7 @@ test('同组推定限于已审清单，每个参照都有直接文献依据', ()
       assert.equal(anchors.get(pairKey(a,b))?.legend_id,p.legend_id);
     }
   }
-  for (const [a,b] of [[281,351],[292,304],[295,304],[295,351],[298,304],[298,351]]) {
+  for (const [a,b] of [[281,351],[292,304],[295,304],[295,351],[298,304],[298,351],[314,319],[314,370]]) {
     assert(base.pairs.some(p=>p.a===a && p.b===b && p.color==='dark_pending'));
   }
 });
