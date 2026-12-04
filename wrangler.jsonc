@@ -1,10 +1,10 @@
 {
   "$schema": "./node_modules/wrangler/config-schema.json",
   "name": "injection-compat-513",
-  "main": "src/entry.js",
+  "main": "src/mounted-entry.js",
   "compatibility_date": "2026-12-01",
   "preview_urls": false,
-  "assets": {"directory":"./public", "binding":"ASSETS", "html_handling":"none", "run_worker_first":["/","/injection_compat.html","/correct","/history","/export.json","/export.html","/revisions","/vote"]},
+  "assets": {"directory":"./public", "binding":"ASSETS", "html_handling":"none", "run_worker_first":["/ic513","/ic513/*","/","/injection_compat.html","/correct","/history","/export.json","/export.html","/revisions","/vote"]},
   "build": {"command":"node scripts/pack-migrations.mjs"},
   "d1_databases": [{"binding":"DB","database_name":"poster-db","migrations_dir":"migrations"}],
   "vars": {"READ_ONLY":"0"},

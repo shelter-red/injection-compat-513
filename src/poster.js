@@ -1,3 +1,5 @@
+import { gridSvg, matrixCenter, removePackedDots } from './matrix-svg.js';
+
 // Revision overlays operate on a fresh data object for every materialization.
 const key = (a,b) => `${Math.min(a,b)}:${Math.max(a,b)}`;
 function clearPartner(groups, partner) {
@@ -65,7 +67,7 @@ function groupMarkup(drug) {
 }
 function matrixMark(r,data) {
   if (r.legend_id===8) return '';
-  const a=Math.min(r.a,r.b), b=Math.max(r.a,r.b), x=10+(a-.5)*6.14,y=(b-.5)*7.16;
+  const a=Math.min(r.a,r.b), b=Math.max(r.a,r.b), center=matrixCenter(b,a), x=Number(center.x), y=Number(center.y);
   const l=data.legend.find(e=>e.id===r.legend_id); const attrs=`data-r="${b}" data-c="${a}" data-color="${l.color}" data-legend="${l.id}" data-community="${r.id}"`;
   const title=`<title>社区修订 #${r.id} · ${esc(l.name)}</title>`;
   if(l.id===5) return `<path ${attrs} d="M${x} ${y-2.55}l2.55 2.55 -2.55 2.55 -2.55 -2.55Z" fill="${l.display_hex}">${title}</path>`;
@@ -110,8 +112,24 @@ export async function renderPoster(response,data,activeRows,{snapshotOrigin} = {
     const lower=pairs.filter(r=>Math.max(r.a,r.b)<=197);
     const keys=new Set(lower.map(r=>key(r.a,r.b)));
     if(keys.size) {
-      page=page.replace(/(?:<a href="literature_sources\.html#p\d+-\d+"><title>[^<]*<\/title>)?<(circle|path) data-r="(\d+)" data-c="(\d+)"[^>]*\/>(?:<\/a>)?/g,(tag,shape,b,a)=>keys.has(key(+a,+b))?'':tag);
-      page=page.replace('<g id="matrix-column-axis">', lower.map(r=>matrixMark(r,data)).join('')+'<g id="matrix-column-axis">');
+      page=page.replace(gridSvg, svg=>removePackedDots(svg,lower));
+      const sources = new Map();
+      page=page.replace(/(?:<a href="(literature_sources\.html#p\d+-\d+)"><title>[^<]*<\/title>)?<(circle|path) data-r="(\d+)" data-c="(\d+)"[^>]*\/>(?:<\/a>)?/g,(tag,url,shape,b,a)=>{
+        const id=key(+a,+b);
+        if(!keys.has(id))return tag;
+        if(url)sources.set(id,url);
+        return '';
+      });
+      const replacements=lower.map(r=>{
+        const glyph=matrixMark(r,data), url=sources.get(key(r.a,r.b));
+        if(!url)return glyph;
+        // A source link continues to identify the original evidence, including
+        // when the revision makes the cell blank. The blank hit area has no ink.
+        const {x,y}=matrixCenter(Math.max(r.a,r.b),Math.min(r.a,r.b));
+        const hit=`<rect x="${(Number(x)-2.14).toFixed(2)}" y="${(Number(y)-2.14).toFixed(2)}" width="4.28" height="4.28" fill="transparent"/>`;
+        return `<a href="${url}"><title>原始文献 · 当前为社区修订 #${r.id}</title>${glyph || hit}</a>`;
+      });
+      page=page.replace('<g id="matrix-column-axis">', replacements.join('')+'<g id="matrix-column-axis">');
     }
     if(touched.size)page=page.replace(/<tr data-seq="(\d+)"[^>]*>[\s\S]*?<\/tr>/g,(tr,n)=>touched.has(+n)?tr.replace(/(<div class="pt-line">)[\s\S]*?<\/div>/,(_,start)=>start+groupMarkup(data.drugs[n-1])+'</div>'):tr);
     const clinical=activeRows.filter(r=>r.kind==='clinical');

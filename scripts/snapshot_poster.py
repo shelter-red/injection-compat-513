@@ -67,11 +67,11 @@ class PosterStructure(HTMLParser):
 def fetch(site):
     url = urlsplit(site)
     if (url.scheme != 'https' or not url.hostname or url.username is not None or url.password is not None
-            or url.path not in ('', '/') or url.query or url.fragment or any(ord(c) < 33 for c in site)):
-        raise ValueError('POSTER_SITE_URL 应为 HTTPS 站点根地址')
+            or url.path not in ('', '/', '/ic513', '/ic513/') or url.query or url.fragment or any(ord(c) < 33 for c in site)):
+        raise ValueError('POSTER_SITE_URL 应为 HTTPS 站点根地址或 /ic513 地址')
     connection = http.client.HTTPSConnection(url.hostname, url.port, timeout=20)
     try:
-        connection.request('GET', '/export.html', headers={'Accept': 'text/html', 'Accept-Encoding': 'identity'})
+        connection.request('GET', url.path.rstrip('/') + '/export.html', headers={'Accept': 'text/html', 'Accept-Encoding': 'identity'})
         with connection.getresponse() as response:
             if response.status != 200:
                 raise ValueError(f'导出返回 HTTP {response.status}')

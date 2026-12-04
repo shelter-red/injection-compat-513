@@ -1,3 +1,4 @@
+import {invalidZoom, liveZoomShell, requestedZoom, zoomVariant} from './zoom.js';
 import { ensureSchema } from './d1-schema.js';
 import { correctPage, historyPage } from './ui.js';
 import { mergedData, renderPoster } from './poster.js';
@@ -116,6 +117,9 @@ export async function handle(request,env) {
     return env.ASSETS.fetch(request);
   }
   if (request.method !== (writes ? 'POST' : 'GET')) return message('请求方法无效',405,{Allow:writes?'POST':'GET'});
+  const home = path === '/' || path === '/injection_compat.html';
+  const percent = home ? requestedZoom(url) : null;
+  if (percent === false) return invalidZoom();
   await ensureSchema(env.DB);
   if (writes) {
     const form = await readForm(request);
@@ -154,7 +158,8 @@ export async function handle(request,env) {
   if (path === '/export.json') return Response.json(data);
   const template = await env.ASSETS.fetch(new URL('/injection_compat.html',request.url));
   if (!template.ok) throw new Error('poster template unavailable');
-  return await renderPoster(template,data,active,path === '/export.html' ? {snapshotOrigin:url.origin} : {});
+  const poster = await renderPoster(template,data,active,path === '/export.html' ? {snapshotOrigin:url.origin} : {});
+  return home ? zoomVariant(await liveZoomShell(poster), percent) : poster;
 }
 export default {async fetch(request,env) {
   try { return await handle(request,env); }
