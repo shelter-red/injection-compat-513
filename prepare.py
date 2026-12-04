@@ -20,3 +20,6 @@ import sys
 subprocess.run([sys.executable, str(site/"scripts/screen_tiles.py"), str(public/"injection_compat.html")], check=True)
 
 subprocess.run([sys.executable, str(site/"scripts/poster_shell.py"), str(public/"injection_compat.html")], check=True)
+
+subprocess.run([sys.executable, str(site/"scripts/apply_print_groups.py")], check=True)
+subprocess.run(["node", site/"scripts/render-group-inferences.mjs", public], check=True)

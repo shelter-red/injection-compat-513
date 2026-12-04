@@ -1,0 +1,3036 @@
+{
+ "anchor_ids_by_row": {
+  "254": [
+   44,
+   45,
+   46,
+   47
+  ],
+  "255": [
+   44,
+   45,
+   46,
+   47,
+   268
+  ],
+  "256": [
+   44,
+   45,
+   46,
+   47
+  ],
+  "257": [
+   44,
+   45,
+   46,
+   47
+  ],
+  "258": [
+   44,
+   45,
+   46,
+   47,
+   267,
+   268
+  ],
+  "259": [
+   44,
+   45,
+   46,
+   47
+  ],
+  "260": [
+   44,
+   45,
+   46,
+   47
+  ],
+  "261": [
+   44,
+   45,
+   46,
+   47
+  ],
+  "267": [
+   31,
+   39,
+   46,
+   53,
+   154,
+   155,
+   156,
+   254,
+   258
+  ],
+  "268": [
+   31,
+   39,
+   41,
+   46,
+   53,
+   154,
+   155,
+   156,
+   258
+  ],
+  "269": [
+   31,
+   46,
+   53,
+   154,
+   156
+  ],
+  "270": [
+   31,
+   46,
+   53,
+   154,
+   156
+  ],
+  "271": [
+   31,
+   46,
+   53,
+   154,
+   156
+  ],
+  "272": [
+   46,
+   53,
+   154,
+   156
+  ],
+  "282": [
+   72,
+   184,
+   187,
+   283,
+   363,
+   384
+  ],
+  "283": [
+   282
+  ],
+  "284": [
+   44,
+   45,
+   46,
+   47,
+   72
+  ],
+  "308": [
+   135
+  ],
+  "319": [
+   61
+  ],
+  "364": [
+   363
+  ],
+  "370": [
+   156
+  ],
+  "384": [
+   282
+  ]
+ },
+ "conflicts": [
+  [
+   281,
+   351
+  ],
+  [
+   292,
+   304
+  ],
+  [
+   295,
+   304
+  ],
+  [
+   295,
+   351
+  ],
+  [
+   298,
+   304
+  ],
+  [
+   298,
+   351
+  ]
+ ],
+ "candidates": [
+  {
+   "pair": [
+    10,
+    308
+   ],
+   "supporting_rows": [
+    308
+   ],
+   "possible_printed_legend": 5
+  },
+  {
+   "pair": [
+    15,
+    267
+   ],
+   "supporting_rows": [
+    267
+   ],
+   "possible_printed_legend": 5
+  },
+  {
+   "pair": [
+    15,
+    268
+   ],
+   "supporting_rows": [
+    268
+   ],
+   "possible_printed_legend": 5
+  },
+  {
+   "pair": [
+    15,
+    269
+   ],
+   "supporting_rows": [
+    269
+   ],
+   "possible_printed_legend": 5
+  },
+  {
+   "pair": [
+    15,
+    270
+   ],
+   "supporting_rows": [
+    270
+   ],
+   "possible_printed_legend": 5
+  },
+  {
+   "pair": [
+    15,
+    271
+   ],
+   "supporting_rows": [
+    271
+   ],
+   "possible_printed_legend": 5
+  },
+  {
+   "pair": [
+    15,
+    272
+   ],
+   "supporting_rows": [
+    272
+   ],
+   "possible_printed_legend": 5
+  },
+  {
+   "pair": [
+    16,
+    267
+   ],
+   "supporting_rows": [
+    267
+   ],
+   "possible_printed_legend": 5
+  },
+  {
+   "pair": [
+    31,
+    256
+   ],
+   "supporting_rows": [
+    256
+   ],
+   "possible_printed_legend": 5
+  },
+  {
+   "pair": [
+    32,
+    256
+   ],
+   "supporting_rows": [
+    256
+   ],
+   "possible_printed_legend": 5
+  },
+  {
+   "pair": [
+    35,
+    256
+   ],
+   "supporting_rows": [
+    256
+   ],
+   "possible_printed_legend": 5
+  },
+  {
+   "pair": [
+    36,
+    256
+   ],
+   "supporting_rows": [
+    256
+   ],
+   "possible_printed_legend": 5
+  },
+  {
+   "pair": [
+    38,
+    256
+   ],
+   "supporting_rows": [
+    256
+   ],
+   "possible_printed_legend": 5
+  },
+  {
+   "pair": [
+    39,
+    256
+   ],
+   "supporting_rows": [
+    256
+   ],
+   "possible_printed_legend": 5
+  },
+  {
+   "pair": [
+    43,
+    267
+   ],
+   "supporting_rows": [
+    267
+   ],
+   "possible_printed_legend": 5
+  },
+  {
+   "pair": [
+    44,
+    267
+   ],
+   "supporting_rows": [
+    267
+   ],
+   "possible_printed_legend": 5
+  },
+  {
+   "pair": [
+    44,
+    268
+   ],
+   "supporting_rows": [
+    268
+   ],
+   "possible_printed_legend": 5
+  },
+  {
+   "pair": [
+    44,
+    269
+   ],
+   "supporting_rows": [
+    269
+   ],
+   "possible_printed_legend": 5
+  },
+  {
+   "pair": [
+    44,
+    270
+   ],
+   "supporting_rows": [
+    270
+   ],
+   "possible_printed_legend": 5
+  },
+  {
+   "pair": [
+    44,
+    271
+   ],
+   "supporting_rows": [
+    271
+   ],
+   "possible_printed_legend": 5
+  },
+  {
+   "pair": [
+    44,
+    272
+   ],
+   "supporting_rows": [
+    272
+   ],
+   "possible_printed_legend": 5
+  },
+  {
+   "pair": [
+    44,
+    282
+   ],
+   "supporting_rows": [
+    282
+   ],
+   "possible_printed_legend": 5
+  },
+  {
+   "pair": [
+    44,
+    283
+   ],
+   "supporting_rows": [
+    283
+   ],
+   "possible_printed_legend": 5
+  },
+  {
+   "pair": [
+    44,
+    364
+   ],
+   "supporting_rows": [
+    364
+   ],
+   "possible_printed_legend": 5
+  },
+  {
+   "pair": [
+    45,
+    267
+   ],
+   "supporting_rows": [
+    267
+   ],
+   "possible_printed_legend": 5
+  },
+  {
+   "pair": [
+    45,
+    268
+   ],
+   "supporting_rows": [
+    268
+   ],
+   "possible_printed_legend": 5
+  },
+  {
+   "pair": [
+    45,
+    269
+   ],
+   "supporting_rows": [
+    269
+   ],
+   "possible_printed_legend": 5
+  },
+  {
+   "pair": [
+    45,
+    270
+   ],
+   "supporting_rows": [
+    270
+   ],
+   "possible_printed_legend": 5
+  },
+  {
+   "pair": [
+    45,
+    271
+   ],
+   "supporting_rows": [
+    271
+   ],
+   "possible_printed_legend": 5
+  },
+  {
+   "pair": [
+    45,
+    272
+   ],
+   "supporting_rows": [
+    272
+   ],
+   "possible_printed_legend": 5
+  },
+  {
+   "pair": [
+    45,
+    282
+   ],
+   "supporting_rows": [
+    282
+   ],
+   "possible_printed_legend": 5
+  },
+  {
+   "pair": [
+    45,
+    283
+   ],
+   "supporting_rows": [
+    283
+   ],
+   "possible_printed_legend": 5
+  },
+  {
+   "pair": [
+    45,
+    364
+   ],
+   "supporting_rows": [
+    364
+   ],
+   "possible_printed_legend": 5
+  },
+  {
+   "pair": [
+    46,
+    282
+   ],
+   "supporting_rows": [
+    282
+   ],
+   "possible_printed_legend": 5
+  },
+  {
+   "pair": [
+    46,
+    283
+   ],
+   "supporting_rows": [
+    283
+   ],
+   "possible_printed_legend": 5
+  },
+  {
+   "pair": [
+    46,
+    364
+   ],
+   "supporting_rows": [
+    364
+   ],
+   "possible_printed_legend": 5
+  },
+  {
+   "pair": [
+    47,
+    267
+   ],
+   "supporting_rows": [
+    267
+   ],
+   "possible_printed_legend": 5
+  },
+  {
+   "pair": [
+    47,
+    268
+   ],
+   "supporting_rows": [
+    268
+   ],
+   "possible_printed_legend": 5
+  },
+  {
+   "pair": [
+    47,
+    269
+   ],
+   "supporting_rows": [
+    269
+   ],
+   "possible_printed_legend": 5
+  },
+  {
+   "pair": [
+    47,
+    270
+   ],
+   "supporting_rows": [
+    270
+   ],
+   "possible_printed_legend": 5
+  },
+  {
+   "pair": [
+    47,
+    271
+   ],
+   "supporting_rows": [
+    271
+   ],
+   "possible_printed_legend": 5
+  },
+  {
+   "pair": [
+    47,
+    272
+   ],
+   "supporting_rows": [
+    272
+   ],
+   "possible_printed_legend": 5
+  },
+  {
+   "pair": [
+    47,
+    282
+   ],
+   "supporting_rows": [
+    282
+   ],
+   "possible_printed_legend": 5
+  },
+  {
+   "pair": [
+    47,
+    283
+   ],
+   "supporting_rows": [
+    283
+   ],
+   "possible_printed_legend": 5
+  },
+  {
+   "pair": [
+    47,
+    364
+   ],
+   "supporting_rows": [
+    364
+   ],
+   "possible_printed_legend": 5
+  },
+  {
+   "pair": [
+    49,
+    268
+   ],
+   "supporting_rows": [
+    268
+   ],
+   "possible_printed_legend": 5
+  },
+  {
+   "pair": [
+    49,
+    272
+   ],
+   "supporting_rows": [
+    272
+   ],
+   "possible_printed_legend": 5
+  },
+  {
+   "pair": [
+    49,
+    370
+   ],
+   "supporting_rows": [
+    370
+   ],
+   "possible_printed_legend": 6
+  },
+  {
+   "pair": [
+    49,
+    384
+   ],
+   "supporting_rows": [
+    384
+   ],
+   "possible_printed_legend": 5
+  },
+  {
+   "pair": [
+    50,
+    272
+   ],
+   "supporting_rows": [
+    272
+   ],
+   "possible_printed_legend": 5
+  },
+  {
+   "pair": [
+    51,
+    267
+   ],
+   "supporting_rows": [
+    267
+   ],
+   "possible_printed_legend": 5
+  },
+  {
+   "pair": [
+    51,
+    269
+   ],
+   "supporting_rows": [
+    269
+   ],
+   "possible_printed_legend": 5
+  },
+  {
+   "pair": [
+    51,
+    370
+   ],
+   "supporting_rows": [
+    370
+   ],
+   "possible_printed_legend": 6
+  },
+  {
+   "pair": [
+    53,
+    254
+   ],
+   "supporting_rows": [
+    254
+   ],
+   "possible_printed_legend": 5
+  },
+  {
+   "pair": [
+    53,
+    261
+   ],
+   "supporting_rows": [
+    261
+   ],
+   "possible_printed_legend": 5
+  },
+  {
+   "pair": [
+    53,
+    282
+   ],
+   "supporting_rows": [
+    282
+   ],
+   "possible_printed_legend": 5
+  },
+  {
+   "pair": [
+    53,
+    284
+   ],
+   "supporting_rows": [
+    284
+   ],
+   "possible_printed_legend": 5
+  },
+  {
+   "pair": [
+    53,
+    308
+   ],
+   "supporting_rows": [
+    308
+   ],
+   "possible_printed_legend": 5
+  },
+  {
+   "pair": [
+    53,
+    364
+   ],
+   "supporting_rows": [
+    364
+   ],
+   "possible_printed_legend": 5
+  },
+  {
+   "pair": [
+    54,
+    267
+   ],
+   "supporting_rows": [
+    267
+   ],
+   "possible_printed_legend": 5
+  },
+  {
+   "pair": [
+    54,
+    268
+   ],
+   "supporting_rows": [
+    268
+   ],
+   "possible_printed_legend": 5
+  },
+  {
+   "pair": [
+    54,
+    270
+   ],
+   "supporting_rows": [
+    270
+   ],
+   "possible_printed_legend": 5
+  },
+  {
+   "pair": [
+    54,
+    271
+   ],
+   "supporting_rows": [
+    271
+   ],
+   "possible_printed_legend": 5
+  },
+  {
+   "pair": [
+    55,
+    267
+   ],
+   "supporting_rows": [
+    267
+   ],
+   "possible_printed_legend": 5
+  },
+  {
+   "pair": [
+    55,
+    270
+   ],
+   "supporting_rows": [
+    270
+   ],
+   "possible_printed_legend": 5
+  },
+  {
+   "pair": [
+    55,
+    271
+   ],
+   "supporting_rows": [
+    271
+   ],
+   "possible_printed_legend": 5
+  },
+  {
+   "pair": [
+    55,
+    319
+   ],
+   "supporting_rows": [
+    319
+   ],
+   "possible_printed_legend": 5
+  },
+  {
+   "pair": [
+    56,
+    319
+   ],
+   "supporting_rows": [
+    319
+   ],
+   "possible_printed_legend": 5
+  },
+  {
+   "pair": [
+    57,
+    258
+   ],
+   "supporting_rows": [
+    258
+   ],
+   "possible_printed_legend": 5
+  },
+  {
+   "pair": [
+    57,
+    261
+   ],
+   "supporting_rows": [
+    261
+   ],
+   "possible_printed_legend": 5
+  },
+  {
+   "pair": [
+    57,
+    267
+   ],
+   "supporting_rows": [
+    267
+   ],
+   "possible_printed_legend": 5
+  },
+  {
+   "pair": [
+    57,
+    268
+   ],
+   "supporting_rows": [
+    268
+   ],
+   "possible_printed_legend": 5
+  },
+  {
+   "pair": [
+    57,
+    269
+   ],
+   "supporting_rows": [
+    269
+   ],
+   "possible_printed_legend": 5
+  },
+  {
+   "pair": [
+    57,
+    270
+   ],
+   "supporting_rows": [
+    270
+   ],
+   "possible_printed_legend": 5
+  },
+  {
+   "pair": [
+    57,
+    271
+   ],
+   "supporting_rows": [
+    271
+   ],
+   "possible_printed_legend": 5
+  },
+  {
+   "pair": [
+    57,
+    272
+   ],
+   "supporting_rows": [
+    272
+   ],
+   "possible_printed_legend": 5
+  },
+  {
+   "pair": [
+    59,
+    283
+   ],
+   "supporting_rows": [
+    283
+   ],
+   "possible_printed_legend": 5
+  },
+  {
+   "pair": [
+    59,
+    370
+   ],
+   "supporting_rows": [
+    370
+   ],
+   "possible_printed_legend": 6
+  },
+  {
+   "pair": [
+    60,
+    282
+   ],
+   "supporting_rows": [
+    282
+   ],
+   "possible_printed_legend": 5
+  },
+  {
+   "pair": [
+    60,
+    283
+   ],
+   "supporting_rows": [
+    283
+   ],
+   "possible_printed_legend": 5
+  },
+  {
+   "pair": [
+    60,
+    364
+   ],
+   "supporting_rows": [
+    364
+   ],
+   "possible_printed_legend": 5
+  },
+  {
+   "pair": [
+    60,
+    370
+   ],
+   "supporting_rows": [
+    370
+   ],
+   "possible_printed_legend": 6
+  },
+  {
+   "pair": [
+    62,
+    319
+   ],
+   "supporting_rows": [
+    319
+   ],
+   "possible_printed_legend": 5
+  },
+  {
+   "pair": [
+    67,
+    370
+   ],
+   "supporting_rows": [
+    370
+   ],
+   "possible_printed_legend": 6
+  },
+  {
+   "pair": [
+    71,
+    308
+   ],
+   "supporting_rows": [
+    308
+   ],
+   "possible_printed_legend": 5
+  },
+  {
+   "pair": [
+    72,
+    261
+   ],
+   "supporting_rows": [
+    261
+   ],
+   "possible_printed_legend": 5
+  },
+  {
+   "pair": [
+    72,
+    267
+   ],
+   "supporting_rows": [
+    267
+   ],
+   "possible_printed_legend": 5
+  },
+  {
+   "pair": [
+    72,
+    283
+   ],
+   "supporting_rows": [
+    283
+   ],
+   "possible_printed_legend": 5
+  },
+  {
+   "pair": [
+    72,
+    364
+   ],
+   "supporting_rows": [
+    364
+   ],
+   "possible_printed_legend": 5
+  },
+  {
+   "pair": [
+    73,
+    283
+   ],
+   "supporting_rows": [
+    283
+   ],
+   "possible_printed_legend": 5
+  },
+  {
+   "pair": [
+    73,
+    364
+   ],
+   "supporting_rows": [
+    364
+   ],
+   "possible_printed_legend": 5
+  },
+  {
+   "pair": [
+    75,
+    370
+   ],
+   "supporting_rows": [
+    370
+   ],
+   "possible_printed_legend": 6
+  },
+  {
+   "pair": [
+    77,
+    283
+   ],
+   "supporting_rows": [
+    283
+   ],
+   "possible_printed_legend": 5
+  },
+  {
+   "pair": [
+    77,
+    308
+   ],
+   "supporting_rows": [
+    308
+   ],
+   "possible_printed_legend": 5
+  },
+  {
+   "pair": [
+    77,
+    319
+   ],
+   "supporting_rows": [
+    319
+   ],
+   "possible_printed_legend": 5
+  },
+  {
+   "pair": [
+    77,
+    370
+   ],
+   "supporting_rows": [
+    370
+   ],
+   "possible_printed_legend": 6
+  },
+  {
+   "pair": [
+    78,
+    319
+   ],
+   "supporting_rows": [
+    319
+   ],
+   "possible_printed_legend": 5
+  },
+  {
+   "pair": [
+    94,
+    308
+   ],
+   "supporting_rows": [
+    308
+   ],
+   "possible_printed_legend": 5
+  },
+  {
+   "pair": [
+    99,
+    319
+   ],
+   "supporting_rows": [
+    319
+   ],
+   "possible_printed_legend": 5
+  },
+  {
+   "pair": [
+    102,
+    308
+   ],
+   "supporting_rows": [
+    308
+   ],
+   "possible_printed_legend": 5
+  },
+  {
+   "pair": [
+    102,
+    370
+   ],
+   "supporting_rows": [
+    370
+   ],
+   "possible_printed_legend": 6
+  },
+  {
+   "pair": [
+    105,
+    308
+   ],
+   "supporting_rows": [
+    308
+   ],
+   "possible_printed_legend": 5
+  },
+  {
+   "pair": [
+    105,
+    319
+   ],
+   "supporting_rows": [
+    319
+   ],
+   "possible_printed_legend": 5
+  },
+  {
+   "pair": [
+    107,
+    319
+   ],
+   "supporting_rows": [
+    319
+   ],
+   "possible_printed_legend": 5
+  },
+  {
+   "pair": [
+    108,
+    319
+   ],
+   "supporting_rows": [
+    319
+   ],
+   "possible_printed_legend": 5
+  },
+  {
+   "pair": [
+    109,
+    308
+   ],
+   "supporting_rows": [
+    308
+   ],
+   "possible_printed_legend": 5
+  },
+  {
+   "pair": [
+    109,
+    319
+   ],
+   "supporting_rows": [
+    319
+   ],
+   "possible_printed_legend": 5
+  },
+  {
+   "pair": [
+    112,
+    319
+   ],
+   "supporting_rows": [
+    319
+   ],
+   "possible_printed_legend": 5
+  },
+  {
+   "pair": [
+    113,
+    319
+   ],
+   "supporting_rows": [
+    319
+   ],
+   "possible_printed_legend": 5
+  },
+  {
+   "pair": [
+    121,
+    267
+   ],
+   "supporting_rows": [
+    267
+   ],
+   "possible_printed_legend": 5
+  },
+  {
+   "pair": [
+    121,
+    268
+   ],
+   "supporting_rows": [
+    268
+   ],
+   "possible_printed_legend": 5
+  },
+  {
+   "pair": [
+    121,
+    269
+   ],
+   "supporting_rows": [
+    269
+   ],
+   "possible_printed_legend": 5
+  },
+  {
+   "pair": [
+    121,
+    270
+   ],
+   "supporting_rows": [
+    270
+   ],
+   "possible_printed_legend": 5
+  },
+  {
+   "pair": [
+    121,
+    271
+   ],
+   "supporting_rows": [
+    271
+   ],
+   "possible_printed_legend": 5
+  },
+  {
+   "pair": [
+    121,
+    272
+   ],
+   "supporting_rows": [
+    272
+   ],
+   "possible_printed_legend": 5
+  },
+  {
+   "pair": [
+    121,
+    308
+   ],
+   "supporting_rows": [
+    308
+   ],
+   "possible_printed_legend": 5
+  },
+  {
+   "pair": [
+    121,
+    319
+   ],
+   "supporting_rows": [
+    319
+   ],
+   "possible_printed_legend": 5
+  },
+  {
+   "pair": [
+    134,
+    308
+   ],
+   "supporting_rows": [
+    308
+   ],
+   "possible_printed_legend": 5
+  },
+  {
+   "pair": [
+    135,
+    267
+   ],
+   "supporting_rows": [
+    267
+   ],
+   "possible_printed_legend": 5
+  },
+  {
+   "pair": [
+    135,
+    269
+   ],
+   "supporting_rows": [
+    269
+   ],
+   "possible_printed_legend": 5
+  },
+  {
+   "pair": [
+    135,
+    270
+   ],
+   "supporting_rows": [
+    270
+   ],
+   "possible_printed_legend": 5
+  },
+  {
+   "pair": [
+    135,
+    271
+   ],
+   "supporting_rows": [
+    271
+   ],
+   "possible_printed_legend": 5
+  },
+  {
+   "pair": [
+    138,
+    268
+   ],
+   "supporting_rows": [
+    268
+   ],
+   "possible_printed_legend": 5
+  },
+  {
+   "pair": [
+    138,
+    269
+   ],
+   "supporting_rows": [
+    269
+   ],
+   "possible_printed_legend": 5
+  },
+  {
+   "pair": [
+    138,
+    283
+   ],
+   "supporting_rows": [
+    283
+   ],
+   "possible_printed_legend": 5
+  },
+  {
+   "pair": [
+    139,
+    283
+   ],
+   "supporting_rows": [
+    283
+   ],
+   "possible_printed_legend": 5
+  },
+  {
+   "pair": [
+    140,
+    269
+   ],
+   "supporting_rows": [
+    269
+   ],
+   "possible_printed_legend": 5
+  },
+  {
+   "pair": [
+    140,
+    283
+   ],
+   "supporting_rows": [
+    283
+   ],
+   "possible_printed_legend": 5
+  },
+  {
+   "pair": [
+    141,
+    308
+   ],
+   "supporting_rows": [
+    308
+   ],
+   "possible_printed_legend": 5
+  },
+  {
+   "pair": [
+    143,
+    267
+   ],
+   "supporting_rows": [
+    267
+   ],
+   "possible_printed_legend": 5
+  },
+  {
+   "pair": [
+    143,
+    269
+   ],
+   "supporting_rows": [
+    269
+   ],
+   "possible_printed_legend": 5
+  },
+  {
+   "pair": [
+    143,
+    270
+   ],
+   "supporting_rows": [
+    270
+   ],
+   "possible_printed_legend": 5
+  },
+  {
+   "pair": [
+    145,
+    267
+   ],
+   "supporting_rows": [
+    267
+   ],
+   "possible_printed_legend": 5
+  },
+  {
+   "pair": [
+    148,
+    283
+   ],
+   "supporting_rows": [
+    283
+   ],
+   "possible_printed_legend": 5
+  },
+  {
+   "pair": [
+    150,
+    308
+   ],
+   "supporting_rows": [
+    308
+   ],
+   "possible_printed_legend": 5
+  },
+  {
+   "pair": [
+    151,
+    267
+   ],
+   "supporting_rows": [
+    267
+   ],
+   "possible_printed_legend": 5
+  },
+  {
+   "pair": [
+    151,
+    268
+   ],
+   "supporting_rows": [
+    268
+   ],
+   "possible_printed_legend": 5
+  },
+  {
+   "pair": [
+    151,
+    269
+   ],
+   "supporting_rows": [
+    269
+   ],
+   "possible_printed_legend": 5
+  },
+  {
+   "pair": [
+    151,
+    270
+   ],
+   "supporting_rows": [
+    270
+   ],
+   "possible_printed_legend": 5
+  },
+  {
+   "pair": [
+    151,
+    271
+   ],
+   "supporting_rows": [
+    271
+   ],
+   "possible_printed_legend": 5
+  },
+  {
+   "pair": [
+    151,
+    272
+   ],
+   "supporting_rows": [
+    272
+   ],
+   "possible_printed_legend": 5
+  },
+  {
+   "pair": [
+    152,
+    267
+   ],
+   "supporting_rows": [
+    267
+   ],
+   "possible_printed_legend": 5
+  },
+  {
+   "pair": [
+    152,
+    268
+   ],
+   "supporting_rows": [
+    268
+   ],
+   "possible_printed_legend": 5
+  },
+  {
+   "pair": [
+    152,
+    271
+   ],
+   "supporting_rows": [
+    271
+   ],
+   "possible_printed_legend": 5
+  },
+  {
+   "pair": [
+    153,
+    267
+   ],
+   "supporting_rows": [
+    267
+   ],
+   "possible_printed_legend": 5
+  },
+  {
+   "pair": [
+    153,
+    308
+   ],
+   "supporting_rows": [
+    308
+   ],
+   "possible_printed_legend": 5
+  },
+  {
+   "pair": [
+    154,
+    254
+   ],
+   "supporting_rows": [
+    254
+   ],
+   "possible_printed_legend": 5
+  },
+  {
+   "pair": [
+    154,
+    255
+   ],
+   "supporting_rows": [
+    255
+   ],
+   "possible_printed_legend": 5
+  },
+  {
+   "pair": [
+    154,
+    256
+   ],
+   "supporting_rows": [
+    256
+   ],
+   "possible_printed_legend": 5
+  },
+  {
+   "pair": [
+    154,
+    257
+   ],
+   "supporting_rows": [
+    257
+   ],
+   "possible_printed_legend": 5
+  },
+  {
+   "pair": [
+    154,
+    258
+   ],
+   "supporting_rows": [
+    258
+   ],
+   "possible_printed_legend": 5
+  },
+  {
+   "pair": [
+    154,
+    259
+   ],
+   "supporting_rows": [
+    259
+   ],
+   "possible_printed_legend": 5
+  },
+  {
+   "pair": [
+    154,
+    260
+   ],
+   "supporting_rows": [
+    260
+   ],
+   "possible_printed_legend": 5
+  },
+  {
+   "pair": [
+    154,
+    261
+   ],
+   "supporting_rows": [
+    261
+   ],
+   "possible_printed_legend": 5
+  },
+  {
+   "pair": [
+    154,
+    282
+   ],
+   "supporting_rows": [
+    282
+   ],
+   "possible_printed_legend": 5
+  },
+  {
+   "pair": [
+    155,
+    254
+   ],
+   "supporting_rows": [
+    254
+   ],
+   "possible_printed_legend": 5
+  },
+  {
+   "pair": [
+    155,
+    255
+   ],
+   "supporting_rows": [
+    255
+   ],
+   "possible_printed_legend": 5
+  },
+  {
+   "pair": [
+    155,
+    257
+   ],
+   "supporting_rows": [
+    257
+   ],
+   "possible_printed_legend": 5
+  },
+  {
+   "pair": [
+    155,
+    258
+   ],
+   "supporting_rows": [
+    258
+   ],
+   "possible_printed_legend": 5
+  },
+  {
+   "pair": [
+    155,
+    259
+   ],
+   "supporting_rows": [
+    259
+   ],
+   "possible_printed_legend": 5
+  },
+  {
+   "pair": [
+    156,
+    254
+   ],
+   "supporting_rows": [
+    254
+   ],
+   "possible_printed_legend": 5
+  },
+  {
+   "pair": [
+    156,
+    255
+   ],
+   "supporting_rows": [
+    255
+   ],
+   "possible_printed_legend": 5
+  },
+  {
+   "pair": [
+    156,
+    256
+   ],
+   "supporting_rows": [
+    256
+   ],
+   "possible_printed_legend": 5
+  },
+  {
+   "pair": [
+    156,
+    257
+   ],
+   "supporting_rows": [
+    257
+   ],
+   "possible_printed_legend": 5
+  },
+  {
+   "pair": [
+    156,
+    258
+   ],
+   "supporting_rows": [
+    258
+   ],
+   "possible_printed_legend": 5
+  },
+  {
+   "pair": [
+    156,
+    259
+   ],
+   "supporting_rows": [
+    259
+   ],
+   "possible_printed_legend": 5
+  },
+  {
+   "pair": [
+    156,
+    260
+   ],
+   "supporting_rows": [
+    260
+   ],
+   "possible_printed_legend": 5
+  },
+  {
+   "pair": [
+    163,
+    272
+   ],
+   "supporting_rows": [
+    272
+   ],
+   "possible_printed_legend": 5
+  },
+  {
+   "pair": [
+    164,
+    272
+   ],
+   "supporting_rows": [
+    272
+   ],
+   "possible_printed_legend": 5
+  },
+  {
+   "pair": [
+    165,
+    254
+   ],
+   "supporting_rows": [
+    254
+   ],
+   "possible_printed_legend": 5
+  },
+  {
+   "pair": [
+    165,
+    255
+   ],
+   "supporting_rows": [
+    255
+   ],
+   "possible_printed_legend": 5
+  },
+  {
+   "pair": [
+    165,
+    258
+   ],
+   "supporting_rows": [
+    258
+   ],
+   "possible_printed_legend": 5
+  },
+  {
+   "pair": [
+    165,
+    259
+   ],
+   "supporting_rows": [
+    259
+   ],
+   "possible_printed_legend": 5
+  },
+  {
+   "pair": [
+    177,
+    267
+   ],
+   "supporting_rows": [
+    267
+   ],
+   "possible_printed_legend": 5
+  },
+  {
+   "pair": [
+    177,
+    268
+   ],
+   "supporting_rows": [
+    268
+   ],
+   "possible_printed_legend": 5
+  },
+  {
+   "pair": [
+    177,
+    269
+   ],
+   "supporting_rows": [
+    269
+   ],
+   "possible_printed_legend": 5
+  },
+  {
+   "pair": [
+    177,
+    270
+   ],
+   "supporting_rows": [
+    270
+   ],
+   "possible_printed_legend": 5
+  },
+  {
+   "pair": [
+    177,
+    271
+   ],
+   "supporting_rows": [
+    271
+   ],
+   "possible_printed_legend": 5
+  },
+  {
+   "pair": [
+    177,
+    272
+   ],
+   "supporting_rows": [
+    272
+   ],
+   "possible_printed_legend": 5
+  },
+  {
+   "pair": [
+    178,
+    267
+   ],
+   "supporting_rows": [
+    267
+   ],
+   "possible_printed_legend": 5
+  },
+  {
+   "pair": [
+    178,
+    268
+   ],
+   "supporting_rows": [
+    268
+   ],
+   "possible_printed_legend": 5
+  },
+  {
+   "pair": [
+    178,
+    269
+   ],
+   "supporting_rows": [
+    269
+   ],
+   "possible_printed_legend": 5
+  },
+  {
+   "pair": [
+    178,
+    270
+   ],
+   "supporting_rows": [
+    270
+   ],
+   "possible_printed_legend": 5
+  },
+  {
+   "pair": [
+    178,
+    271
+   ],
+   "supporting_rows": [
+    271
+   ],
+   "possible_printed_legend": 5
+  },
+  {
+   "pair": [
+    178,
+    272
+   ],
+   "supporting_rows": [
+    272
+   ],
+   "possible_printed_legend": 5
+  },
+  {
+   "pair": [
+    179,
+    283
+   ],
+   "supporting_rows": [
+    283
+   ],
+   "possible_printed_legend": 5
+  },
+  {
+   "pair": [
+    182,
+    282
+   ],
+   "supporting_rows": [
+    282
+   ],
+   "possible_printed_legend": 5
+  },
+  {
+   "pair": [
+    184,
+    267
+   ],
+   "supporting_rows": [
+    267
+   ],
+   "possible_printed_legend": 5
+  },
+  {
+   "pair": [
+    184,
+    268
+   ],
+   "supporting_rows": [
+    268
+   ],
+   "possible_printed_legend": 5
+  },
+  {
+   "pair": [
+    184,
+    271
+   ],
+   "supporting_rows": [
+    271
+   ],
+   "possible_printed_legend": 5
+  },
+  {
+   "pair": [
+    184,
+    283
+   ],
+   "supporting_rows": [
+    283
+   ],
+   "possible_printed_legend": 5
+  },
+  {
+   "pair": [
+    185,
+    282
+   ],
+   "supporting_rows": [
+    282
+   ],
+   "possible_printed_legend": 5
+  },
+  {
+   "pair": [
+    187,
+    283
+   ],
+   "supporting_rows": [
+    283
+   ],
+   "possible_printed_legend": 5
+  },
+  {
+   "pair": [
+    187,
+    308
+   ],
+   "supporting_rows": [
+    308
+   ],
+   "possible_printed_legend": 5
+  },
+  {
+   "pair": [
+    190,
+    269
+   ],
+   "supporting_rows": [
+    269
+   ],
+   "possible_printed_legend": 5
+  },
+  {
+   "pair": [
+    190,
+    270
+   ],
+   "supporting_rows": [
+    270
+   ],
+   "possible_printed_legend": 5
+  },
+  {
+   "pair": [
+    190,
+    271
+   ],
+   "supporting_rows": [
+    271
+   ],
+   "possible_printed_legend": 5
+  },
+  {
+   "pair": [
+    190,
+    282
+   ],
+   "supporting_rows": [
+    282
+   ],
+   "possible_printed_legend": 5
+  },
+  {
+   "pair": [
+    190,
+    283
+   ],
+   "supporting_rows": [
+    283
+   ],
+   "possible_printed_legend": 5
+  },
+  {
+   "pair": [
+    191,
+    267
+   ],
+   "supporting_rows": [
+    267
+   ],
+   "possible_printed_legend": 5
+  },
+  {
+   "pair": [
+    191,
+    268
+   ],
+   "supporting_rows": [
+    268
+   ],
+   "possible_printed_legend": 5
+  },
+  {
+   "pair": [
+    191,
+    283
+   ],
+   "supporting_rows": [
+    283
+   ],
+   "possible_printed_legend": 5
+  },
+  {
+   "pair": [
+    192,
+    282
+   ],
+   "supporting_rows": [
+    282
+   ],
+   "possible_printed_legend": 5
+  },
+  {
+   "pair": [
+    192,
+    283
+   ],
+   "supporting_rows": [
+    283
+   ],
+   "possible_printed_legend": 5
+  },
+  {
+   "pair": [
+    194,
+    282
+   ],
+   "supporting_rows": [
+    282
+   ],
+   "possible_printed_legend": 5
+  },
+  {
+   "pair": [
+    194,
+    384
+   ],
+   "supporting_rows": [
+    384
+   ],
+   "possible_printed_legend": 5
+  },
+  {
+   "pair": [
+    195,
+    254
+   ],
+   "supporting_rows": [
+    254
+   ],
+   "possible_printed_legend": 5
+  },
+  {
+   "pair": [
+    195,
+    261
+   ],
+   "supporting_rows": [
+    261
+   ],
+   "possible_printed_legend": 5
+  },
+  {
+   "pair": [
+    195,
+    267
+   ],
+   "supporting_rows": [
+    267
+   ],
+   "possible_printed_legend": 5
+  },
+  {
+   "pair": [
+    195,
+    268
+   ],
+   "supporting_rows": [
+    268
+   ],
+   "possible_printed_legend": 5
+  },
+  {
+   "pair": [
+    195,
+    269
+   ],
+   "supporting_rows": [
+    269
+   ],
+   "possible_printed_legend": 5
+  },
+  {
+   "pair": [
+    195,
+    270
+   ],
+   "supporting_rows": [
+    270
+   ],
+   "possible_printed_legend": 5
+  },
+  {
+   "pair": [
+    195,
+    271
+   ],
+   "supporting_rows": [
+    271
+   ],
+   "possible_printed_legend": 5
+  },
+  {
+   "pair": [
+    195,
+    272
+   ],
+   "supporting_rows": [
+    272
+   ],
+   "possible_printed_legend": 5
+  },
+  {
+   "pair": [
+    195,
+    384
+   ],
+   "supporting_rows": [
+    384
+   ],
+   "possible_printed_legend": 5
+  },
+  {
+   "pair": [
+    196,
+    267
+   ],
+   "supporting_rows": [
+    267
+   ],
+   "possible_printed_legend": 5
+  },
+  {
+   "pair": [
+    221,
+    267
+   ],
+   "supporting_rows": [
+    267
+   ],
+   "possible_printed_legend": 5
+  },
+  {
+   "pair": [
+    258,
+    312
+   ],
+   "supporting_rows": [
+    258
+   ],
+   "possible_printed_legend": 5
+  },
+  {
+   "pair": [
+    261,
+    363
+   ],
+   "supporting_rows": [
+    261
+   ],
+   "possible_printed_legend": 5
+  },
+  {
+   "pair": [
+    264,
+    267
+   ],
+   "supporting_rows": [
+    267
+   ],
+   "possible_printed_legend": 5
+  },
+  {
+   "pair": [
+    264,
+    268
+   ],
+   "supporting_rows": [
+    268
+   ],
+   "possible_printed_legend": 5
+  },
+  {
+   "pair": [
+    267,
+    268
+   ],
+   "supporting_rows": [
+    267,
+    268
+   ],
+   "possible_printed_legend": 5
+  },
+  {
+   "pair": [
+    267,
+    269
+   ],
+   "supporting_rows": [
+    267,
+    269
+   ],
+   "possible_printed_legend": 5
+  },
+  {
+   "pair": [
+    267,
+    270
+   ],
+   "supporting_rows": [
+    267
+   ],
+   "possible_printed_legend": 5
+  },
+  {
+   "pair": [
+    267,
+    271
+   ],
+   "supporting_rows": [
+    267,
+    271
+   ],
+   "possible_printed_legend": 5
+  },
+  {
+   "pair": [
+    267,
+    272
+   ],
+   "supporting_rows": [
+    267,
+    272
+   ],
+   "possible_printed_legend": 5
+  },
+  {
+   "pair": [
+    267,
+    283
+   ],
+   "supporting_rows": [
+    267,
+    283
+   ],
+   "possible_printed_legend": 5
+  },
+  {
+   "pair": [
+    267,
+    358
+   ],
+   "supporting_rows": [
+    267
+   ],
+   "possible_printed_legend": 5
+  },
+  {
+   "pair": [
+    267,
+    359
+   ],
+   "supporting_rows": [
+    267
+   ],
+   "possible_printed_legend": 5
+  },
+  {
+   "pair": [
+    267,
+    360
+   ],
+   "supporting_rows": [
+    267
+   ],
+   "possible_printed_legend": 5
+  },
+  {
+   "pair": [
+    267,
+    363
+   ],
+   "supporting_rows": [
+    267
+   ],
+   "possible_printed_legend": 5
+  },
+  {
+   "pair": [
+    267,
+    384
+   ],
+   "supporting_rows": [
+    267,
+    384
+   ],
+   "possible_printed_legend": 5
+  },
+  {
+   "pair": [
+    268,
+    269
+   ],
+   "supporting_rows": [
+    268,
+    269
+   ],
+   "possible_printed_legend": 5
+  },
+  {
+   "pair": [
+    268,
+    271
+   ],
+   "supporting_rows": [
+    268,
+    271
+   ],
+   "possible_printed_legend": 5
+  },
+  {
+   "pair": [
+    268,
+    272
+   ],
+   "supporting_rows": [
+    268,
+    272
+   ],
+   "possible_printed_legend": 5
+  },
+  {
+   "pair": [
+    268,
+    283
+   ],
+   "supporting_rows": [
+    268
+   ],
+   "possible_printed_legend": 5
+  },
+  {
+   "pair": [
+    268,
+    359
+   ],
+   "supporting_rows": [
+    268
+   ],
+   "possible_printed_legend": 5
+  },
+  {
+   "pair": [
+    268,
+    360
+   ],
+   "supporting_rows": [
+    268
+   ],
+   "possible_printed_legend": 5
+  },
+  {
+   "pair": [
+    268,
+    363
+   ],
+   "supporting_rows": [
+    268
+   ],
+   "possible_printed_legend": 5
+  },
+  {
+   "pair": [
+    268,
+    364
+   ],
+   "supporting_rows": [
+    268,
+    364
+   ],
+   "possible_printed_legend": 5
+  },
+  {
+   "pair": [
+    268,
+    384
+   ],
+   "supporting_rows": [
+    268,
+    384
+   ],
+   "possible_printed_legend": 5
+  },
+  {
+   "pair": [
+    269,
+    270
+   ],
+   "supporting_rows": [
+    269,
+    270
+   ],
+   "possible_printed_legend": 5
+  },
+  {
+   "pair": [
+    269,
+    271
+   ],
+   "supporting_rows": [
+    269,
+    271
+   ],
+   "possible_printed_legend": 5
+  },
+  {
+   "pair": [
+    269,
+    272
+   ],
+   "supporting_rows": [
+    269,
+    272
+   ],
+   "possible_printed_legend": 5
+  },
+  {
+   "pair": [
+    269,
+    359
+   ],
+   "supporting_rows": [
+    269
+   ],
+   "possible_printed_legend": 5
+  },
+  {
+   "pair": [
+    269,
+    360
+   ],
+   "supporting_rows": [
+    269
+   ],
+   "possible_printed_legend": 5
+  },
+  {
+   "pair": [
+    270,
+    271
+   ],
+   "supporting_rows": [
+    270,
+    271
+   ],
+   "possible_printed_legend": 5
+  },
+  {
+   "pair": [
+    270,
+    272
+   ],
+   "supporting_rows": [
+    270,
+    272
+   ],
+   "possible_printed_legend": 5
+  },
+  {
+   "pair": [
+    270,
+    335
+   ],
+   "supporting_rows": [
+    270
+   ],
+   "possible_printed_legend": 5
+  },
+  {
+   "pair": [
+    270,
+    358
+   ],
+   "supporting_rows": [
+    270
+   ],
+   "possible_printed_legend": 5
+  },
+  {
+   "pair": [
+    270,
+    359
+   ],
+   "supporting_rows": [
+    270
+   ],
+   "possible_printed_legend": 5
+  },
+  {
+   "pair": [
+    270,
+    363
+   ],
+   "supporting_rows": [
+    270
+   ],
+   "possible_printed_legend": 5
+  },
+  {
+   "pair": [
+    270,
+    373
+   ],
+   "supporting_rows": [
+    270
+   ],
+   "possible_printed_legend": 5
+  },
+  {
+   "pair": [
+    271,
+    272
+   ],
+   "supporting_rows": [
+    271,
+    272
+   ],
+   "possible_printed_legend": 5
+  },
+  {
+   "pair": [
+    271,
+    283
+   ],
+   "supporting_rows": [
+    271,
+    283
+   ],
+   "possible_printed_legend": 5
+  },
+  {
+   "pair": [
+    271,
+    359
+   ],
+   "supporting_rows": [
+    271
+   ],
+   "possible_printed_legend": 5
+  },
+  {
+   "pair": [
+    271,
+    360
+   ],
+   "supporting_rows": [
+    271
+   ],
+   "possible_printed_legend": 5
+  },
+  {
+   "pair": [
+    271,
+    363
+   ],
+   "supporting_rows": [
+    271
+   ],
+   "possible_printed_legend": 5
+  },
+  {
+   "pair": [
+    271,
+    384
+   ],
+   "supporting_rows": [
+    271,
+    384
+   ],
+   "possible_printed_legend": 5
+  },
+  {
+   "pair": [
+    272,
+    273
+   ],
+   "supporting_rows": [
+    272
+   ],
+   "possible_printed_legend": 5
+  },
+  {
+   "pair": [
+    272,
+    335
+   ],
+   "supporting_rows": [
+    272
+   ],
+   "possible_printed_legend": 5
+  },
+  {
+   "pair": [
+    272,
+    358
+   ],
+   "supporting_rows": [
+    272
+   ],
+   "possible_printed_legend": 5
+  },
+  {
+   "pair": [
+    274,
+    284
+   ],
+   "supporting_rows": [
+    284
+   ],
+   "possible_printed_legend": 5
+  },
+  {
+   "pair": [
+    281,
+    308
+   ],
+   "supporting_rows": [
+    308
+   ],
+   "possible_printed_legend": 5
+  },
+  {
+   "pair": [
+    281,
+    384
+   ],
+   "supporting_rows": [
+    384
+   ],
+   "possible_printed_legend": 5
+  },
+  {
+   "pair": [
+    282,
+    389
+   ],
+   "supporting_rows": [
+    282
+   ],
+   "possible_printed_legend": 5
+  },
+  {
+   "pair": [
+    282,
+    390
+   ],
+   "supporting_rows": [
+    282
+   ],
+   "possible_printed_legend": 5
+  },
+  {
+   "pair": [
+    283,
+    284
+   ],
+   "supporting_rows": [
+    283,
+    284
+   ],
+   "possible_printed_legend": 5
+  },
+  {
+   "pair": [
+    283,
+    286
+   ],
+   "supporting_rows": [
+    283
+   ],
+   "possible_printed_legend": 5
+  },
+  {
+   "pair": [
+    283,
+    337
+   ],
+   "supporting_rows": [
+    283
+   ],
+   "possible_printed_legend": 5
+  },
+  {
+   "pair": [
+    283,
+    384
+   ],
+   "supporting_rows": [
+    283,
+    384
+   ],
+   "possible_printed_legend": 5
+  },
+  {
+   "pair": [
+    296,
+    370
+   ],
+   "supporting_rows": [
+    370
+   ],
+   "possible_printed_legend": 6
+  },
+  {
+   "pair": [
+    300,
+    384
+   ],
+   "supporting_rows": [
+    384
+   ],
+   "possible_printed_legend": 5
+  },
+  {
+   "pair": [
+    308,
+    331
+   ],
+   "supporting_rows": [
+    308
+   ],
+   "possible_printed_legend": 5
+  },
+  {
+   "pair": [
+    308,
+    335
+   ],
+   "supporting_rows": [
+    308
+   ],
+   "possible_printed_legend": 5
+  },
+  {
+   "pair": [
+    308,
+    357
+   ],
+   "supporting_rows": [
+    308
+   ],
+   "possible_printed_legend": 5
+  },
+  {
+   "pair": [
+    308,
+    358
+   ],
+   "supporting_rows": [
+    308
+   ],
+   "possible_printed_legend": 5
+  },
+  {
+   "pair": [
+    314,
+    319
+   ],
+   "supporting_rows": [
+    319
+   ],
+   "possible_printed_legend": 5
+  },
+  {
+   "pair": [
+    314,
+    370
+   ],
+   "supporting_rows": [
+    370
+   ],
+   "possible_printed_legend": 6
+  },
+  {
+   "pair": [
+    319,
+    320
+   ],
+   "supporting_rows": [
+    319
+   ],
+   "possible_printed_legend": 5
+  },
+  {
+   "pair": [
+    319,
+    366
+   ],
+   "supporting_rows": [
+    319
+   ],
+   "possible_printed_legend": 5
+  },
+  {
+   "pair": [
+    356,
+    370
+   ],
+   "supporting_rows": [
+    370
+   ],
+   "possible_printed_legend": 6
+  },
+  {
+   "pair": [
+    366,
+    370
+   ],
+   "supporting_rows": [
+    370
+   ],
+   "possible_printed_legend": 6
+  },
+  {
+   "pair": [
+    370,
+    391
+   ],
+   "supporting_rows": [
+    370
+   ],
+   "possible_printed_legend": 6
+  },
+  {
+   "pair": [
+    384,
+    385
+   ],
+   "supporting_rows": [
+    384
+   ],
+   "possible_printed_legend": 5
+  }
+ ]
+}

@@ -55,8 +55,9 @@ export function correctPage(base, error='', selected={}) {
   const valid=Boolean(a && b && a.seq!==b.seq);
   const drugs = chosen=>base.drugs.map(d=>`<option value="${escape(d.seq)}"${d===chosen?' selected':''}>${escape(drugLabel(d))}</option>`).join('');
   const {bytes,packed}=currentPairs(base);
+  const inferredOffsets=base.pairs.filter(p=>p.basis==='print_group_inference').map(p=>pairOffset(p.a,p.b));
   const labels=Object.fromEntries(base.legend.map(l=>[l.id,l.name]));
-  const current=valid ? pairDescription(bytes[pairOffset(a.seq,b.seq)],labels) : a && b ? '请选择两种不同的药品。' : '请选择两种药品。';
+  const current=valid ? pairDescription(bytes[pairOffset(a.seq,b.seq)],labels,inferredOffsets.includes(pairOffset(a.seq,b.seq))) : a && b ? '请选择两种不同的药品。' : '请选择两种药品。';
   const legends = base.legend.filter(l=>Number(l.id)>=1 && Number(l.id)<=8).map(l=>`<option value="${escape(l.id)}">${escape(l.id)} · ${escape(l.name)}</option>`).join('');
   const clinical = base.clinical.tables.map((table,i)=>{
     const t = positive(table.index,i+1);
@@ -66,7 +67,7 @@ export function correctPage(base, error='', selected={}) {
   const fields = Object.entries(FIELD_NAMES).map(([key,name])=>`<option value="${key}">${name}</option>`).join('');
   const message = error ? `<p class="error" role="alert">${escape(error)}</p>` : '';
   const pairForm = `<section class="card"><h2>配伍关系</h2><form id="pair-query" method="get" action="/correct">${selectField('pair-a','a','第一种药品',drugs(a),a)}${selectField('pair-b','b','第二种药品',drugs(b),b)}<button type="submit">查询当前图例</button></form>
-    <p class="field" style="margin-top:1rem"><strong>当前已生效的图例</strong><br><output id="current-pair" for="pair-a pair-b" aria-live="polite" data-index="${packed}" data-labels="${escape(JSON.stringify(labels))}">${escape(current)}</output></p>
+    <p class="field" style="margin-top:1rem"><strong>当前已生效的图例</strong><br><output id="current-pair" for="pair-a pair-b" aria-live="polite" data-index="${packed}" data-inferred="${inferredOffsets.join(',')}" data-labels="${escape(JSON.stringify(labels))}">${escape(current)}</output></p>
     <form id="pair-revision" method="post" action="/revisions"><input type="hidden" name="kind" value="pair"><input type="hidden" name="a" value="${valid?a.seq:''}"><input type="hidden" name="b" value="${valid?b.seq:''}"><div class="meta" id="pair-target">${valid?escape(drugLabel(a)+' × '+drugLabel(b)):''}</div>${selectField('pair-legend','legend_id','修订后的图例',legends)}${remark('pair')}<button name="save-pair" class="submit" type="submit"${valid?'':' disabled'}>提交配伍纠错</button></form></section>`;
   const clinicalForm = `<form class="card clinical" method="post" action="/revisions"><h2>临床应用表</h2><input type="hidden" name="kind" value="clinical">${selectField('clinical-item','clinical_key','药品所在表列',clinical)}${selectField('clinical-field','field','修订字段',fields)}<div class="field"><label for="clinical-value">修订后的完整内容</label><textarea id="clinical-value" name="value" maxlength="${VALUE_LIMIT}" rows="3" aria-describedby="value-hint"></textarea><small id="value-hint">药名必填。其他字段留空表示清空原值。最多 ${VALUE_LIMIT} 字。</small></div>${remark('clinical')}<button class="submit" type="submit">提交临床表纠错</button></form>`;
   return page('提交纠错','/correct',`${message}<p class="sub">选择要修订的配伍关系或临床字段，填写修订内容及依据。</p><div class="cards">${pairForm}${clinicalForm}</div><script type="module" src="/current-pair.js"></script>`);

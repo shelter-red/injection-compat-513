@@ -29,6 +29,8 @@ export function mergedData(base, activeRows) {
     const legend = data.legend.find(entry => entry.id === revision.legend_id);
     const color = legend.id === 8 ? null : legend.color;
     const da = data.drugs[a-1], db = data.drugs[b-1];
+    if (da.group_inference) delete da.group_inference[b];
+    if (db.group_inference) delete db.group_inference[a];
     setPartner(da.compat,b,color); setPartner(db.compat,a,color);
     // If the printed list included the pair on both sides, update both.
     const owns = (d,n) => Object.values(d.declared).some(values=>values.includes(n));
@@ -62,8 +64,41 @@ function sequenceText(values) {
   }
   return spans.join(',<wbr>');
 }
-function groupMarkup(drug) {
-  return ['green','red','blue','purple','black','gray','dark_pending','yellow'].filter(color=>drug.declared[color]?.length).map(color=>`<span class="pt-group${color==='dark_pending'?' dark-pending':''}" data-color="${color}"><i class="pt-dot" aria-hidden="true"></i>${sequenceText(drug.declared[color])}</span><wbr>`).join('');
+export const groupInferenceNotice = '† 原图同组推定。按同一印刷圆点与参照药对推断图例编号。临床联合用药、同袋混合及共管输注需另行核实。';
+
+export function groupMarkup(drug) {
+  const result=[];
+  for (const color of ['green','red','blue','purple','black','gray','dark_pending','yellow']) {
+    const values=drug.declared[color] ?? [];
+    const legend=color==='black'?5:color==='gray'?6:null;
+    const inferred=[], ordinary=[];
+    for (const v of values) {
+      if (legend && drug.group_inference?.[v]===legend) inferred.push(v);
+      else ordinary.push(v);
+    }
+    const dot='<i class="pt-dot" aria-hidden="true"></i>';
+    if (ordinary.length) {
+      const cls=color==='dark_pending'?' dark-pending':'';
+      result.push(`<span class="pt-group${cls}" data-color="${color}">${dot}${sequenceText(ordinary)}</span><wbr>`);
+    }
+    if (inferred.length) {
+      const title=`图例 ${legend}† · 原图同组推定`;
+      const links=inferred.map(v=>{
+        const a=Math.min(drug.seq,v), b=Math.max(drug.seq,v);
+        return `<a href="literature_sources.html#g${a}-${b}" title="${title}（${a} × ${b}），查看推断依据" style="color:inherit">${v}</a>`;
+      });
+      result.push(`<span class="pt-group" data-color="${color}" data-basis="print_group_inference" title="${title}">${dot}<sup>†</sup>${links.join(',<wbr>')}</span><wbr>`);
+    }
+  }
+  return result.join('');
+}
+
+export function updateGroupRows(page, drugs, touched) {
+  if (!touched.size) return page;
+  return page.replace(/<tr data-seq="(\d+)"[^>]*>[\s\S]*?<\/tr>/g,(tr,n)=>{
+    if (!touched.has(+n)) return tr;
+    return tr.replace(/(<div class="pt-line">)[\s\S]*?<\/div>/,(_,start)=>start+groupMarkup(drugs[n-1])+'</div>');
+  });
 }
 function matrixMark(r,data) {
   if (r.legend_id===8) return '';
@@ -115,7 +150,7 @@ export async function renderPoster(response,data,activeRows,{snapshotOrigin} = {
       });
       page=page.replace('<g id="matrix-column-axis">', replacements.join('')+'<g id="matrix-column-axis">');
     }
-    if(touched.size)page=page.replace(/<tr data-seq="(\d+)"[^>]*>[\s\S]*?<\/tr>/g,(tr,n)=>touched.has(+n)?tr.replace(/(<div class="pt-line">)[\s\S]*?<\/div>/,(_,start)=>start+groupMarkup(data.drugs[n-1])+'</div>'):tr);
+    page=updateGroupRows(page,data.drugs,touched);
     const clinical=activeRows.filter(r=>r.kind==='clinical');
     if(clinical.length)page=page.replace(/<table class="pt-table pt-clin" data-table="(\d+)"[^>]*>[\s\S]*?<\/table>/g,(block,t)=>updateClinical(+t,block,clinical,data));
   }
