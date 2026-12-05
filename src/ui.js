@@ -28,7 +28,8 @@ const css = `
 function page(title, path, body) {
   const links = [['/', '海报'], ['/correct', '提交纠错'], ['/history', '投票历史'], ['/export.json', '导出 JSON'], ['/export.html', '导出 HTML']];
   const nav = links.map(([url, label])=>`<a href="${url}"${url===path?' aria-current="page"':''}>${label}</a>`).join('');
-  return `<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${escape(title)} · 注射剂配伍检索表</title><style>${css}</style></head><body><header><div class="head"><span class="brand">注射剂配伍检索表</span><nav aria-label="站点导航">${nav}</nav></div></header><main><h1>${escape(title)}</h1>${body}</main></body></html>`;
+  return `<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${escape(title)} · 注射剂配伍检索表</title><style>${css}
+.cascade{position:relative}.cascade>summary,.cascade-branch>summary{cursor:pointer;padding:.55rem .7rem}.cascade>summary{border:1px solid #a6b3aa;border-radius:.32rem;background:white}.cascade-panel{position:absolute;z-index:5;left:0;right:0;top:calc(100% + .2rem);background:white;max-height:19rem;overflow:auto;border:1px solid #a6b3aa;border-radius:.4rem;box-shadow:0 .35rem .9rem #162c2426;overscroll-behavior:contain}.cascade-branch[open]>summary{position:sticky;top:0;background:#eef3ee;color:#17583e;font-weight:650}.cascade-options a{display:block;padding:.5rem 1rem .5rem 2rem;text-decoration:none}.cascade-options a:hover,.cascade-options a:focus-visible,.cascade-options a[aria-current]{background:#e5f1e9}.cascade summary:focus-visible{outline:2px solid #176345;outline-offset:-2px}</style></head><body><header><div class="head"><span class="brand">注射剂配伍检索表</span><nav aria-label="站点导航">${nav}</nav></div></header><main><h1>${escape(title)}</h1>${body}</main></body></html>`;
 }
 function selectField(id, name, label, options, selected=false) {
   return `<div class="field"><label for="${id}">${label}</label><select id="${id}" name="${name}" required>${selected ? requiredChoice.replace(' selected','') : requiredChoice}${options}</select></div>`;
@@ -59,18 +60,40 @@ export function correctPage(base, error='', selected={}) {
   const labels=Object.fromEntries(base.legend.map(l=>[l.id,l.name]));
   const current=valid ? pairDescription(bytes[pairOffset(a.seq,b.seq)],labels,inferredOffsets.includes(pairOffset(a.seq,b.seq))) : a && b ? '请选择两种不同的药品。' : '请选择两种药品。';
   const legends = base.legend.filter(l=>Number(l.id)>=1 && Number(l.id)<=8).map(l=>`<option value="${escape(l.id)}">${escape(l.id)} · ${escape(l.name)}</option>`).join('');
-  const clinical = base.clinical.tables.map((table,i)=>{
-    const t = positive(table.index,i+1);
-    const options = table.items.map((item,j)=>`<option value="${t}:${j+1}">第 ${j+1} 列 · ${escape(item.name)}${item.spec?' · '+escape(item.spec):''}</option>`).join('');
-    return `<optgroup label="第 ${t} 表">${options}</optgroup>`;
+  const tables = base.clinical.tables;
+  const table = tables.find(t=>String(t.index)===String(selected.table));
+  const column = table && /^[1-9]\d*$/.test(selected.column) ? Number(selected.column) : 0;
+  const item = table?.items[column-1];
+  const field = Object.hasOwn(FIELD_NAMES,selected.field) ? selected.field : 'name';
+  const branches = tables.map(t=>{
+    const options=t.items.map((drug,i)=>{
+      const n=i+1, path=`/correct?table=${t.index}&amp;column=${n}&amp;field=${field}#clinical-picker`;
+      return `<a href="${path}" data-table="${t.index}" data-column="${n}">${n}. ${escape(drug.name)}${drug.spec?' · '+escape(drug.spec):''}</a>`;
+    }).join('');
+    return `<details name="clinical-tables" class="cascade-branch"><summary>第 ${t.index} 表（${t.items.length} 列）</summary><div class="cascade-options">${options}</div></details>`;
   }).join('');
-  const fields = Object.entries(FIELD_NAMES).map(([key,name])=>`<option value="${key}">${name}</option>`).join('');
+  const pickedPath=item?`第 ${table.index} 表 / 第 ${column} 列 · ${escape(item.name)}`:'请选择表和药品列';
+  const fields = Object.entries(FIELD_NAMES).map(([key,name])=>`<option value="${key}"${key===field?' selected':''}>${name}</option>`).join('');
+  const content = item ? selected.draft ?? item[field] ?? '' : '';
+  const target = item ? `第 ${table.index} 表 · 第 ${column} 列 · ${escape(item.name)} · ${FIELD_NAMES[field]}` : '';
   const message = error ? `<p class="error" role="alert">${escape(error)}</p>` : '';
   const pairForm = `<section class="card"><h2>配伍关系</h2><form id="pair-query" method="get" action="/correct">${selectField('pair-a','a','第一种药品',drugs(a),a)}${selectField('pair-b','b','第二种药品',drugs(b),b)}<button type="submit">查询当前图例</button></form>
     <p class="field" style="margin-top:1rem"><strong>当前已生效的图例</strong><br><output id="current-pair" for="pair-a pair-b" aria-live="polite" data-index="${packed}" data-inferred="${inferredOffsets.join(',')}" data-labels="${escape(JSON.stringify(labels))}">${escape(current)}</output></p>
     <form id="pair-revision" method="post" action="/revisions"><input type="hidden" name="kind" value="pair"><input type="hidden" name="a" value="${valid?a.seq:''}"><input type="hidden" name="b" value="${valid?b.seq:''}"><div class="meta" id="pair-target">${valid?escape(drugLabel(a)+' × '+drugLabel(b)):''}</div>${selectField('pair-legend','legend_id','修订后的图例',legends)}${remark('pair')}<button name="save-pair" class="submit" type="submit"${valid?'':' disabled'}>提交配伍纠错</button></form></section>`;
-  const clinicalForm = `<form class="card clinical" method="post" action="/revisions"><h2>临床应用表</h2><input type="hidden" name="kind" value="clinical">${selectField('clinical-item','clinical_key','药品所在表列',clinical)}${selectField('clinical-field','field','修订字段',fields)}<div class="field"><label for="clinical-value">修订后的完整内容</label><textarea id="clinical-value" name="value" maxlength="${VALUE_LIMIT}" rows="3" aria-describedby="value-hint"></textarea><small id="value-hint">药名必填。其他字段留空表示清空原值。最多 ${VALUE_LIMIT} 字。</small></div>${remark('clinical')}<button class="submit" type="submit">提交临床表纠错</button></form>`;
-  return page('提交纠错','/correct',`${message}<p class="sub">选择要修订的配伍关系或临床字段，填写修订内容及依据。</p><div class="cards">${pairForm}${clinicalForm}</div><script type="module" src="/current-pair.js"></script>`);
+  const clinicalForm = `<section class="card clinical"><h2>临床应用表</h2>
+    <form id="clinical-query" method="get" action="/correct" data-tables="${escape(JSON.stringify(tables))}">
+      <input type="hidden" name="table" value="${table?.index ?? ''}"><input type="hidden" name="column" value="${item?column:''}">
+      <div class="field"><label id="clinical-picker-label">药品所在表列</label><details id="clinical-picker" class="cascade"><summary aria-labelledby="clinical-picker-label clinical-path"><span id="clinical-path">${pickedPath}</span></summary><div class="cascade-panel">${branches}</div></details></div>
+      <div class="field"><label for="clinical-field">修订字段</label><select id="clinical-field" name="field">${fields}</select></div>
+      <button type="submit">加载当前选择</button>
+    </form>
+    <form id="clinical-editor" method="post" action="/revisions"><input type="hidden" name="kind" value="clinical"><input type="hidden" name="table" value="${table?.index ?? ''}"><input type="hidden" name="column" value="${item?column:''}"><input type="hidden" name="field" value="${field}">
+      <p id="clinical-target" class="meta" aria-live="polite">${target}</p>
+      <div class="field"><label for="clinical-value">修订后的完整内容</label><textarea id="clinical-value" name="value" maxlength="${VALUE_LIMIT}" rows="4"${item?'':' disabled'}${field==='name'?' required':''}>${escape(content)}</textarea></div>
+      ${remark('clinical')}<button type="submit" class="submit"${item?'':' disabled'}>提交临床表纠错</button>
+    </form></section>`;
+
+  return page('提交纠错','/correct',`${message}<p class="sub">选择要修订的配伍关系或临床字段，填写修订内容及依据。</p><p class="sub"><strong>提交后何时更新？</strong>同一位置采用最新一条赞同票数大于或等于反对票数的修订。新修订从 0:0 起即满足条件。刷新海报即可查看，其他缓存节点最多约 20 秒更新。若反对票超过赞同票，海报会回退到上一条符合条件的修订。若没有，则恢复原始数据。</p><div class="cards">${pairForm}${clinicalForm}</div><script type="module" src="/current-pair.js"></script><script type="module" src="/clinical-editor.js"></script>`);
 }
 
 function historyItem(base, row, drugIndex, legendIndex) {

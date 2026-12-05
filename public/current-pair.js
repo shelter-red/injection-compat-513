@@ -36,4 +36,5 @@ if (typeof document !== 'undefined') {
   query.addEventListener('change', refresh);
   window.addEventListener('pageshow', refresh);
   refresh();
+  query.querySelector('button[type="submit"]').hidden = true;
 }

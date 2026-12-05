@@ -73,6 +73,26 @@ def update_shell(page):
     return page[:start]+css+STYLE+page[end:page.index('<body>')]+'<body>'+TOOLBAR+body[1]+'</body></html>\n'
 
 
+def finish_poster(page):
+    title_open = '<div class="side-title"><span>《</span>'
+    page = page.replace(title_open + '<span>1</span><span>1</span><span>3</span>',
+                        title_open + '<span class="side-title-number">113</span>', 1)
+    contact = '<a class="toolbar-contact" href="mailto:admin@shelter.red">联系邮箱：admin@shelter.red</a>'
+    if contact not in page:
+        page = page.replace('</header>', contact + '</header>', 1)
+    number_style = '.side-title-number{writing-mode:vertical-rl;text-orientation:sideways;white-space:nowrap;font-variant-numeric:tabular-nums}'
+    if number_style not in page:
+        page = page.replace('</style>', number_style + '</style>', 1)
+    # Keep the original intrinsic grid contribution. Enlarge the glyphs at
+    # paint time and share the space the clinical table allocates to this row.
+    title_fit = ('.right-top .side-title{align-self:stretch;justify-content:space-around}'
+                 '.right-top .side-title>span{transform:scale(1.18)}')
+    if title_fit not in page:
+        page = page.replace('</style>', title_fit + '</style>', 1)
+    return page
+
+
 if __name__ == '__main__':
     import sys
-    dest = Path(sys.argv[1]); dest.write_text(nest_category_notes(balance_columns(update_shell(dest.read_text()))))
+    dest = Path(sys.argv[1])
+    dest.write_text(finish_poster(nest_category_notes(balance_columns(update_shell(dest.read_text())))))

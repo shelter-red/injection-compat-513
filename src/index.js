@@ -144,7 +144,7 @@ export async function handle(request,env) {
     catch (error) {
       if (!(error instanceof RequestError)) throw error;
       const current = mergedData(base,await activeRows(env.DB));
-      return html(correctPage(current,error.message,{a:form.get('a'),b:form.get('b')}),error.status);
+      return html(correctPage(current,error.message,{a:form.get('a'),b:form.get('b'),table:form.get('table'),column:form.get('column'),field:form.get('field'),draft:form.get('value')}),error.status);
     }
     await env.DB.prepare(`INSERT INTO revisions(kind,a,b,legend_id,table_no,column_no,field,value,remark)
       VALUES(?,?,?,?,?,?,?,?,?)`).bind(...fields).run();
@@ -160,7 +160,7 @@ export async function handle(request,env) {
   const data = await mergedData(base,active);
   if (path === '/correct') {
     const {searchParams} = url;
-    const selected = {a:searchParams.get('a'),b:searchParams.get('b')};
+    const selected = Object.fromEntries(['a','b','table','column','field'].map(k=>[k,searchParams.get(k)]));
     return html(correctPage(data,'',selected));
   }
   if (path === '/export.json') return Response.json(data);

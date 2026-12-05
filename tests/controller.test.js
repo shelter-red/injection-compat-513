@@ -61,7 +61,13 @@ test('临床字段独立选取，支持键或表列编号，允许清空非药�
   await h.create({kind:'clinical',table:'1',column:'1',field:'spec',value:'',remark:'该格空白'});
   assert.deepEqual(await h.win(),[2,3]);
   const data=await (await h.req('/export.json')).json();assert.equal(data.clinical.tables[0].items[0].ph,'7.1');assert.equal(data.clinical.tables[0].items[0].spec,'');
-  assert.equal((await h.req('/correct')).status,200);
+  const res=await h.req('/correct');
+  assert.equal(res.status,200);
+  const correction=await res.text();
+  assert.match(correction,/0:0 起即满足条件/);
+  assert.match(correction,/刷新海报即可查看/);
+  assert.match(correction,/其他缓存节点最多约 20 秒更新/);
+  assert.match(correction,/回退到上一条符合条件的修订/);
 });
 
 test('验证来源、必填备注、请求字节数、药品、临床键及投票方向',async t=>{
@@ -147,4 +153,21 @@ test('纠错页双向显示当前所有图例，投票回退和空缺与实时�
   await h.vote(1,'down'); await check('a=1&b=2',176,multiple);
   const same=await check('a=2&b=2',176,'请选择两种不同的药品。');
   assert.match(same,/name="save-pair"[^>]*disabled/);
+});
+
+
+test('临床纠错页按表列和字段回填生效值，改票后回填恢复值',async t=>{
+  const h=setup(t);
+  const get=async()=> (await h.req('/correct?table=1&column=1&field=ph')).text();
+  const contents=page=>page.match(/<textarea id="clinical-value"[^>]*>([\s\S]*?)<\/textarea>/)[1];
+  assert.equal(contents(await get()),'6.2');
+  await h.create(clinical);
+  assert.equal(contents(await get()),'6.4');
+  await h.vote(1,'down');
+  assert.equal(contents(await get()),'6.2');
+  const invalid=await h.create({...clinical,clinical_key:'1:1',table:'1',column:'1',value:'草稿<',remark:' '});
+  assert.equal(invalid.status,400);
+  const invalidBody=await invalid.text();
+  assert.match(invalidBody,/其他缓存节点最多约 20 秒更新/);
+  assert.equal(contents(invalidBody),'草稿&lt;');
 });
