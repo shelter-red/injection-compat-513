@@ -28,4 +28,9 @@
 
 纠错表单可提交两种药品的配伍图例，或临床表中某一列的字段，并填写来源或备注。同一位置采用最新且“顶数 ≥ 踩数”的修订，包括刚提交的 0 比 0。站点在内存中将生效修订合并到基线，供主页和下载使用。[导出 HTML](https://hosp.shelter.red/export.html) · [导出 JSON](https://hosp.shelter.red/export.json)
 
+下载的 JSON 有两个顶层键。
+
+- `drugs` 以字符串编号 `"1"` 至 `"400"` 为键。`drugs["1"].name` 为 `氯化钠`。药品记录含 `name`、`category`、`spec`、`ph` 和 `compat`。`compat` 以中文配伍结论为键，值为按编号升序排列的字符串数组。`drugs["1"].compat["可配伍"]` 列出配伍对象的编号，每个编号都可以直接用于 `drugs[id]`。同一药对有多个结论时，该编号会列在每个适用结论下。深色待辨的键为 `深色标记（图例 5/6 待确认）`。
+- `clinical` 是含 114 个药品对象的数组，按原表从上到下、每表从左到右排列。`clinical[0]` 对应 401 号，`clinical[113]` 对应 514 号。每项包含 `name`、`spec`、`ph`、`effect`、`usage`、`adverse`、`caution`。
+
 部署新站可直接使用仓库内已生成的静态资源。启用每日回存时，将 GitHub Actions 仓库变量 `POSTER_SITE_URL` 设为 `https://hosp.shelter.red`。工作流使用 GitHub 签发的短期令牌，仅在快照内容变化时提交。[部署说明](部署说明.md) · [快照配置](docs/海报快照.md)

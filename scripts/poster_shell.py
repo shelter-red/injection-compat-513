@@ -89,6 +89,11 @@ def finish_poster(page):
                  '.right-top .side-title>span{transform:scale(1.18)}')
     if title_fit not in page:
         page = page.replace('</style>', title_fit + '</style>', 1)
+    page = page.replace('text-decoration:underline;text-decoration-thickness:.045em;text-underline-offset:.08em;',
+                        'text-decoration:none;')
+    link_style = '.pt-group a{text-decoration:none}'
+    if link_style not in page:
+        page = page.replace('</style>', link_style + '</style>', 1)
     return page
 
 

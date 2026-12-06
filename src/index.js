@@ -1,3 +1,4 @@
+import { exportData } from './export-data.js';
 import {invalidZoom, liveZoomShell, requestedZoom, zoomVariant} from './zoom.js';
 import { ensureSchema } from './d1-schema.js';
 import { correctPage, historyPage } from './ui.js';
@@ -163,7 +164,7 @@ export async function handle(request,env) {
     const selected = Object.fromEntries(['a','b','table','column','field'].map(k=>[k,searchParams.get(k)]));
     return html(correctPage(data,'',selected));
   }
-  if (path === '/export.json') return Response.json(data);
+  if (path === '/export.json') return Response.json(exportData(data));
   const template = await env.ASSETS.fetch(new URL('/injection_compat.html',request.url));
   if (!template.ok) throw new Error('poster template unavailable');
   const poster = await renderPoster(template,data,active,path === '/export.html' ? {snapshotOrigin:url.origin} : {});

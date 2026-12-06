@@ -51,7 +51,14 @@ test('0:0 生效、同目标最新胜出、改票回退和平票恢复，所有�
   assert.equal(h.sql.prepare('SELECT count(*) AS n FROM votes').get().n,2);
   assert.deepEqual({...h.sql.prepare('SELECT up,down FROM revisions WHERE id=2').get()},{up:2,down:0});
   const exportRes=await h.req('/export.json');assert.equal(exportRes.headers.get('Set-Cookie'),null);
-  assert.deepEqual((await exportRes.json()).pairs.map(p=>[p.a,p.b,p.legend_id]),[[1,2,6]]);
+  const exported = await exportRes.json();
+  assert.deepEqual(Object.keys(exported), ['drugs','clinical']);
+  assert.equal(Array.isArray(exported.drugs),false);
+  assert.deepEqual(Object.keys(exported.drugs),['1','2']);
+  assert.deepEqual(exported.drugs['1'].compat,{'图例六':['2']});
+  assert.deepEqual(exported.drugs['2'].compat,{'图例六':['1']});
+  assert.equal(exported.drugs[exported.drugs['1'].compat['图例六'][0]].name,'药品2');
+  assert.equal(Object.hasOwn(exported.drugs['1'],'seq'),false);
   for(const path of ['/','/injection_compat.html']){const res=await h.req(path);assert.equal(res.headers.get('Set-Cookie'),null);assert.match(await res.text(),/data-community="2"/);}
   assert.equal(await (await h.req('/other.css')).text(),'asset /other.css');
 });
@@ -60,7 +67,8 @@ test('临床字段独立选取，支持键或表列编号，允许清空非药�
   const h=setup(t);await h.create(clinical);await h.create({...clinical,value:'7.1'});
   await h.create({kind:'clinical',table:'1',column:'1',field:'spec',value:'',remark:'该格空白'});
   assert.deepEqual(await h.win(),[2,3]);
-  const data=await (await h.req('/export.json')).json();assert.equal(data.clinical.tables[0].items[0].ph,'7.1');assert.equal(data.clinical.tables[0].items[0].spec,'');
+  const data = await (await h.req('/export.json')).json();
+  assert.deepEqual(data.clinical, [{name:'药品',ph:'7.1',spec:''}]);
   const res=await h.req('/correct');
   assert.equal(res.status,200);
   const correction=await res.text();
